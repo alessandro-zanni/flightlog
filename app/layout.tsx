@@ -18,6 +18,7 @@ export const metadata: Metadata = {
   title: "Flightlog",
   description: "Personal flight history",
   appleWebApp: { capable: true, title: "Flightlog", statusBarStyle: "black" },
+  formatDetection: { telephone: false, email: false, address: false },
 };
 
 export const viewport: Viewport = {
