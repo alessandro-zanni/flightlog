@@ -17,7 +17,12 @@ bun run dev
 `.env.local` (non committato) con `NEXT_PUBLIC_SUPABASE_URL=http://127.0.0.1:56421`,
 `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` e `SUPABASE_SECRET_KEY` presi da `supabase status`.
 Registrazione chiusa: l'unico utente si crea dall'API admin (`POST /auth/v1/admin/users` con la
-secret key, `email_confirm: true`). Dopo una migration: `bun run db:types`.
+secret key, `email_confirm: true`). La policy RLS su `flights` riconosce come proprietario il primo
+utente creato (`private.is_owner()`): ogni account successivo non vede né scrive nulla, anche se
+per errore si riaprono le registrazioni. Dopo una migration: `bun run db:types`.
+
+CSP in `next.config.ts`, senza nonce (renderebbero dinamica ogni pagina): una nuova origine esterna
+(mappe, API dal browser) va aggiunta lì.
 
 ## Deploy
 
@@ -47,9 +52,9 @@ Inoltra (a mano o con un filtro Gmail) le conferme di volo a `flights@alessandro
 1. Cloudflare Email Routing: regola `flights@` → Email Worker `flightlog-inbound` (`worker/`). Gli
    altri indirizzi restano sul catch-all verso Gmail. Inoltri automatici: vincoli nel `CLAUDE.md` di
    `~/projects/personal/gmail-filters` (sezione "Inoltro a flightlog").
-2. Il Worker accetta solo i mittenti in `ALLOWED_FROM` (senza il `+tag` dell'inoltro automatico
+2. Il Worker scarta le mail senza SPF valido per il mittente, poi accetta solo quelli in `ALLOWED_FROM` (senza il `+tag` dell'inoltro automatico
    Gmail), legge la mail con `postal-mime` e la manda a `POST /api/inbound` con `INBOUND_SECRET`.
-   La mail di conferma inoltro di Gmail passa a `FORWARD_TO`.
+   La mail di conferma inoltro di Gmail (anche lei con SPF valido) passa a `FORWARD_TO`.
 3. `/api/inbound` chiede a Claude Haiku 5.5 PNR e tratte in cui Alessandro è passeggero, con stato
    (confermata/cancellata), tratta originale sostituita e se la mail elenca tutta la prenotazione
    (`complete`). `planChanges` le confronta con le righe dello stesso PNR (o senza PNR, inserite a mano):
