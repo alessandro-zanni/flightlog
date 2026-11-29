@@ -46,6 +46,18 @@ test("cancellation keeps only the matching leg of that booking, marked cancelled
   ]);
 });
 
+test("a cancelled flight rebooked under a new PNR takes over its row, the unique key would skip an insert", () => {
+  const existing = [{ ...row(1, "2026-11-11", "BLQ", "BCN", "OLD111", "FR2097"), status: "cancelled" as const }];
+  const rebooking = (flight: string) => planChanges(existing, { pnr: "NEW222", complete: true, legs: [leg("2026-11-11", "BLQ", "BCN", { flight })] });
+  expect(rebooking("FR2097")).toEqual({
+    insert: [],
+    update: [{ id: 1, values: { date: "2026-11-11", origin: "BLQ", destination: "BCN", airline: "Ryanair", flight: "FR2097", pnr: "NEW222", status: "booked" } }],
+    remove: [],
+  });
+  // Another flight that day: a new row, the cancelled one stays on record.
+  expect(rebooking("FR2099")).toMatchObject({ insert: [{ flight: "FR2099", pnr: "NEW222" }], update: [] });
+});
+
 test("rows marked missed or denied by hand are left alone, a rebooking adds the new flight", () => {
   const existing = [{ ...row(1, "2026-11-11", "BLQ", "BCN", "ABC123", "FR2097"), status: "denied" as const }];
   const plan = planChanges(existing, {
@@ -94,6 +106,13 @@ test("complete itinerary is the booking's state: legs no longer listed go", () =
   });
 });
 
+test("complete itinerary with a leg dropped as invalid removes nothing", () => {
+  const existing = [row(1, "2026-11-04", "BCN", "BLQ", "ABC123", "FR575"), row(2, "2026-11-11", "BLQ", "BCN", "ABC123", "FR2097")];
+  const legs = [leg("2026-11-04", "BCN", "BLQ", { flight: "FR575" }), leg("2026-11-11", "BLQ", "BCN", { flight: "FR2097", airline: " " })];
+  expect(planChanges(existing, { pnr: "ABC123", complete: true, legs }).remove).toEqual([]);
+  expect(planChanges(existing, { pnr: "ABC123", complete: true, legs: [legs[0], leg("2026-11-11", "Bologna", "BCN")] }).remove).toEqual([]);
+});
+
 test("a leg entered by hand gets the PNR instead of a duplicate", () => {
   const plan = planChanges([row(7, "2026-11-04", "BCN", "BLQ", null)], { pnr: "ABC123", complete: true, legs: [leg("2026-11-04", "BCN", "BLQ")] });
   expect(plan.update).toEqual([{ id: 7, values: { date: "2026-11-04", origin: "BCN", destination: "BLQ", airline: "Ryanair", flight: null, pnr: "ABC123" } }]);
@@ -120,6 +139,10 @@ test("a mail about a known leg in the last two days marks it checked in, the boo
 test("htmlToText keeps table cells apart and drops styles", () => {
   const text = htmlToText("<style>td{}</style><table><tr><td>BLQ</td><td>BCN</td></tr><tr><td>FR&nbsp;9369</td></tr></table>");
   expect(text).toBe("BLQ BCN\nFR 9369");
+});
+
+test("htmlToText decodes decimal and hex entities and survives one past Unicode", () => {
+  expect(htmlToText("<p>Zanni&#8211;Bologna &#x2192; M&#XE1;laga &#99999999; &amp;#65;</p>")).toBe("Zanni–Bologna → Málaga � &#65;");
 });
 
 test("emailBody converts HTML sent as text/plain", () => {
@@ -217,4 +240,11 @@ test("arrival time and terminal: from the model, microdata wins on the time", ()
   );
   const ex = applyMicrodata({ pnr: null, complete: false, legs: [leg("2026-12-10", "BLQ", "BCN", { arrivalTime: "23:00", arrivalTerminal: "2" })] }, html);
   expect(ex.legs[0]).toMatchObject({ time: "20:55", arrivalTime: "22:40", arrivalTerminal: "2" });
+});
+
+test("microdata on a connection day takes the model's leg leaving that airport, not the one landing there", () => {
+  const html = reservation("Alessandro Zanni", "4021", "MLA", "2026-12-06T07:00:00") + reservation("Alessandro Zanni", "1811", "BLQ", "2026-12-06T13:00:00");
+  const model = [leg("2026-12-06", "MLA", "BLQ", { terminal: "1" }), leg("2026-12-06", "BLQ", "TSF", { terminal: "2" })];
+  const ex = applyMicrodata({ pnr: null, complete: true, legs: model }, html);
+  expect(ex.legs.map((l) => [l.from, l.to, l.terminal])).toEqual([["MLA", "BLQ", "1"], ["BLQ", "TSF", "2"]]);
 });

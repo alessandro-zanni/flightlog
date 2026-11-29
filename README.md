@@ -58,9 +58,14 @@ Inoltra (a mano o con un filtro Gmail) le conferme di volo a `flights@alessandro
 3. `/api/inbound` chiede a Claude Haiku 5.5 PNR e tratte in cui Alessandro è passeggero, con stato
    (confermata/cancellata), tratta originale sostituita e se la mail elenca tutta la prenotazione
    (`complete`). `planChanges` le confronta con le righe dello stesso PNR (o senza PNR, inserite a mano):
-   - nuova tratta → insert; tratta già presente → aggiorna volo/PNR se cambiano;
-   - cancellata → delete; modificata con `replaces` → update della riga originale;
-   - itinerario completo → è lo stato della prenotazione: le tratte di quel PNR che non elenca più vanno.
+   - nuova tratta → insert; tratta già presente → aggiorna volo/PNR se cambiano (una mail senza volo o
+     PNR non cancella quelli salvati);
+   - stesso volo cancellato e riprenotato con un altro PNR → la riga cancellata passa al nuovo PNR, torna
+     `booked` (il vincolo unico non ha il PNR, un insert verrebbe scartato);
+   - cancellata → resta, con stato `cancelled`; modificata con `replaces` → update della riga originale;
+   - itinerario completo → è lo stato della prenotazione: le tratte di quel PNR che non elenca più vanno,
+     ma se una tratta della mail viene scartata (tratta o compagnia non valide) non si rimuove niente.
+   Un volo spostato (data, tratta o numero, a mano o da mail) perde i gate e rifà la ricerca del gate.
    Una mail senza tratte non tocca niente. Costo: circa 0,001 $ a mail.
 4. Nessun volo trovato o errore → il Worker rifiuta la mail: arriva un bounce al mittente, nessuna
    mail si perde in silenzio.
