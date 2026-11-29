@@ -31,3 +31,24 @@ begin
   on conflict (date, origin, destination, flight) do nothing;
 end;
 $$;
+
+-- A flight moved to another day, route or number, by hand or by a mail, is another departure: the gates found
+-- for the old one are wrong, and departure_checked_at would hold off the lookup for the new one (issue #8).
+create function public.reset_flight_gates()
+returns trigger
+language plpgsql
+set search_path = ''
+as $$
+begin
+  if (new.date, new.origin, new.destination, new.flight) is distinct from (old.date, old.origin, old.destination, old.flight) then
+    new.departure_gate := null;
+    new.arrival_gate := null;
+    new.departure_checked_at := null;
+  end if;
+  return new;
+end;
+$$;
+
+create trigger flights_reset_gates
+  before update of date, origin, destination, flight on public.flights
+  for each row execute function public.reset_flight_gates();
