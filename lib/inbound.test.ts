@@ -218,3 +218,10 @@ test("arrival time and terminal: from the model, microdata wins on the time", ()
   const ex = applyMicrodata({ pnr: null, complete: false, legs: [leg("2026-12-10", "BLQ", "BCN", { arrivalTime: "23:00", arrivalTerminal: "2" })] }, html);
   expect(ex.legs[0]).toMatchObject({ time: "20:55", arrivalTime: "22:40", arrivalTerminal: "2" });
 });
+
+test("microdata on a connection day takes the model's leg leaving that airport, not the one landing there", () => {
+  const html = reservation("Alessandro Zanni", "4021", "MLA", "2026-12-06T07:00:00") + reservation("Alessandro Zanni", "1811", "BLQ", "2026-12-06T13:00:00");
+  const model = [leg("2026-12-06", "MLA", "BLQ", { terminal: "1" }), leg("2026-12-06", "BLQ", "TSF", { terminal: "2" })];
+  const ex = applyMicrodata({ pnr: null, complete: true, legs: model }, html);
+  expect(ex.legs.map((l) => [l.from, l.to, l.terminal])).toEqual([["MLA", "BLQ", "1"], ["BLQ", "TSF", "2"]]);
+});

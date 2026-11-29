@@ -193,7 +193,9 @@ export function applyMicrodata(ex: Extraction, html: string): Extraction {
   const micro = microdataLegs(html);
   if (!micro.length || !ex.legs.length) return ex;
   const legs = micro.map((l, i): Leg => {
-    const model = ex.legs.find((m) => m.date === l.date && [code(m.from), code(m.to)].includes(l.from));
+    // The leg leaving this airport first: on a connection day the one landing here is the previous leg.
+    const sameDay = ex.legs.filter((m) => m.date === l.date);
+    const model = sameDay.find((m) => code(m.from) === l.from) ?? sameDay.find((m) => code(m.to) === l.from);
     const modelTo = model && [code(model.from), code(model.to)].find((c) => c !== l.from);
     return {
       date: l.date,
