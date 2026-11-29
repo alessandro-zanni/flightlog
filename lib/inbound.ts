@@ -98,8 +98,12 @@ export function htmlToText(html: string): string {
     .replace(/<(br|\/p|\/div|\/tr|\/li|\/h\d)[^<>]*>/gi, "\n")
     .replace(/<[^<>]+>/g, " ")
     .replace(/&nbsp;/g, " ")
+    // Decimal and hex; a code point past Unicode would make fromCodePoint throw. &amp; last, so &amp;#65; stays text.
+    .replace(/&#(\d+|x[\da-f]+);/gi, (_, n: string) => {
+      const cp = Number(`0${n.toLowerCase()}`);
+      return cp <= 0x10ffff ? String.fromCodePoint(cp) : "\ufffd";
+    })
     .replace(/&amp;/g, "&")
-    .replace(/&#(\d+);/g, (_, n) => String.fromCodePoint(Number(n)))
     .replace(/[ \t]+/g, " ")
     .replace(/ ?\n ?/g, "\n")
     .replace(/\n{2,}/g, "\n")

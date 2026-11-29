@@ -122,6 +122,10 @@ test("htmlToText keeps table cells apart and drops styles", () => {
   expect(text).toBe("BLQ BCN\nFR 9369");
 });
 
+test("htmlToText decodes decimal and hex entities and survives one past Unicode", () => {
+  expect(htmlToText("<p>Zanni&#8211;Bologna &#x2192; M&#XE1;laga &#99999999; &amp;#65;</p>")).toBe("Zanni–Bologna → Málaga � &#65;");
+});
+
 test("emailBody converts HTML sent as text/plain", () => {
   expect(emailBody({ from: "", subject: "", text: "<!DOCTYPE html><html><body><p>FR2097</p></body></html>" })).toBe("FR2097");
   expect(emailBody({ from: "", subject: "", text: "Plain itinerary", html: "<p>x</p>" })).toBe("Plain itinerary");
