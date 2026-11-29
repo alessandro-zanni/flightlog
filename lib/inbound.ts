@@ -277,9 +277,11 @@ function replacedRow(candidates: Row[], leg: Leg): Row | undefined {
 }
 
 // Adds this leg's write to the plan and returns the id of the existing row it matched, if any.
-function planLeg(plan: Plan, leg: Leg, candidates: Row[], pnr: string | null, receivedAt?: string): number | undefined {
+// rebookable: cancelled rows of other bookings. The unique key has no PNR, so the same flight rebooked under a
+// new PNR can only be that row again: an insert would be silently skipped.
+function planLeg(plan: Plan, leg: Leg, candidates: Row[], rebookable: Row[], pnr: string | null, receivedAt?: string): number | undefined {
   const values = legValues(leg, pnr);
-  const current = candidates.find((r) => sameRoute(r, leg));
+  const current = candidates.find((r) => sameRoute(r, leg)) ?? rebookable.find((r) => sameRoute(r, leg) && r.flight === values.flight);
 
   if (leg.status === "cancelled") {
     if (current && current.status !== "cancelled") plan.update.push({ id: current.id, values: { ...values, status: "cancelled" } });
@@ -304,6 +306,7 @@ export function planChanges(existing: Row[], ex: Extraction, receivedAt?: string
   const pnr = ex.pnr?.trim().toUpperCase() || null;
   // A row belongs to this booking if it has the same PNR, or no PNR at all (entered by hand).
   const candidates = existing.filter((r) => !manual(r) && (!pnr || r.pnr === pnr || r.pnr === null));
+  const rebookable = existing.filter((r) => r.status === "cancelled" && !candidates.includes(r));
   const plan: Plan = { insert: [], update: [], remove: [] };
   const kept = new Set<number>();
   let dropped = false;
@@ -313,7 +316,7 @@ export function planChanges(existing: Row[], ex: Extraction, receivedAt?: string
       dropped = true;
       continue;
     }
-    const id = planLeg(plan, leg, candidates, pnr, receivedAt);
+    const id = planLeg(plan, leg, candidates, rebookable, pnr, receivedAt);
     if (id !== undefined) kept.add(id);
   }
 

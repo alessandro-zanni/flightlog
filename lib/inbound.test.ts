@@ -46,6 +46,18 @@ test("cancellation keeps only the matching leg of that booking, marked cancelled
   ]);
 });
 
+test("a cancelled flight rebooked under a new PNR takes over its row, the unique key would skip an insert", () => {
+  const existing = [{ ...row(1, "2026-11-11", "BLQ", "BCN", "OLD111", "FR2097"), status: "cancelled" as const }];
+  const rebooking = (flight: string) => planChanges(existing, { pnr: "NEW222", complete: true, legs: [leg("2026-11-11", "BLQ", "BCN", { flight })] });
+  expect(rebooking("FR2097")).toEqual({
+    insert: [],
+    update: [{ id: 1, values: { date: "2026-11-11", origin: "BLQ", destination: "BCN", airline: "Ryanair", flight: "FR2097", pnr: "NEW222", status: "booked" } }],
+    remove: [],
+  });
+  // Another flight that day: a new row, the cancelled one stays on record.
+  expect(rebooking("FR2099")).toMatchObject({ insert: [{ flight: "FR2099", pnr: "NEW222" }], update: [] });
+});
+
 test("rows marked missed or denied by hand are left alone, a rebooking adds the new flight", () => {
   const existing = [{ ...row(1, "2026-11-11", "BLQ", "BCN", "ABC123", "FR2097"), status: "denied" as const }];
   const plan = planChanges(existing, {
