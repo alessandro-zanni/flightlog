@@ -94,6 +94,13 @@ test("complete itinerary is the booking's state: legs no longer listed go", () =
   });
 });
 
+test("complete itinerary with a leg dropped as invalid removes nothing", () => {
+  const existing = [row(1, "2026-11-04", "BCN", "BLQ", "ABC123", "FR575"), row(2, "2026-11-11", "BLQ", "BCN", "ABC123", "FR2097")];
+  const legs = [leg("2026-11-04", "BCN", "BLQ", { flight: "FR575" }), leg("2026-11-11", "BLQ", "BCN", { flight: "FR2097", airline: " " })];
+  expect(planChanges(existing, { pnr: "ABC123", complete: true, legs }).remove).toEqual([]);
+  expect(planChanges(existing, { pnr: "ABC123", complete: true, legs: [legs[0], leg("2026-11-11", "Bologna", "BCN")] }).remove).toEqual([]);
+});
+
 test("a leg entered by hand gets the PNR instead of a duplicate", () => {
   const plan = planChanges([row(7, "2026-11-04", "BCN", "BLQ", null)], { pnr: "ABC123", complete: true, legs: [leg("2026-11-04", "BCN", "BLQ")] });
   expect(plan.update).toEqual([{ id: 7, values: { date: "2026-11-04", origin: "BCN", destination: "BLQ", airline: "Ryanair", flight: null, pnr: "ABC123" } }]);

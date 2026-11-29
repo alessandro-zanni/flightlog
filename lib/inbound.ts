@@ -306,14 +306,19 @@ export function planChanges(existing: Row[], ex: Extraction, receivedAt?: string
   const candidates = existing.filter((r) => !manual(r) && (!pnr || r.pnr === pnr || r.pnr === null));
   const plan: Plan = { insert: [], update: [], remove: [] };
   const kept = new Set<number>();
+  let dropped = false;
 
   for (const leg of ex.legs) {
-    if (!validRoute(leg) || !leg.airline.trim()) continue;
+    if (!validRoute(leg) || !leg.airline.trim()) {
+      dropped = true;
+      continue;
+    }
     const id = planLeg(plan, leg, candidates, pnr, receivedAt);
     if (id !== undefined) kept.add(id);
   }
 
-  if (ex.complete && pnr) plan.remove = candidates.filter((r) => r.pnr === pnr && !kept.has(r.id)).map((r) => r.id);
+  // A dropped leg may be a row we have: the itinerary no longer tells which rows are gone.
+  if (ex.complete && pnr && !dropped) plan.remove = candidates.filter((r) => r.pnr === pnr && !kept.has(r.id)).map((r) => r.id);
   return plan;
 }
 
