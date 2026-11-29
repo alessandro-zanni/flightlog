@@ -1,6 +1,6 @@
 import { expect, test } from "bun:test";
 import PostalMime from "postal-mime";
-import { baseAddress, spfPass } from "./index";
+import worker, { baseAddress, spfPass } from "./index";
 
 test("baseAddress strips Gmail forwarding tags", () => {
   expect(baseAddress("Me+caf_=flights=example.com@gmail.com")).toBe("me@gmail.com");
@@ -31,4 +31,19 @@ test("spfPass ignores forged results below Cloudflare's", async () => {
 test("baseAddress leaves addresses without a tag alone", () => {
   expect(baseAddress("Me@Gmail.com")).toBe("me@gmail.com");
   expect(baseAddress("me@gmail.com+x")).toBe("me@gmail.com+x");
+});
+
+test("a forged Gmail forwarding confirmation is rejected, not forwarded", async () => {
+  const from = "forwarding-noreply@google.com";
+  const raw = [cloudflare("fail", from), `From: ${from}`, "Subject: x", "", "body"].join("\r\n");
+  const calls: string[] = [];
+  const message = {
+    from,
+    raw: new Response(raw).body,
+    forward: async () => void calls.push("forward"),
+    setReject: (reason: string) => void calls.push(`reject: ${reason}`),
+  } as unknown as ForwardableEmailMessage;
+  const env = { INBOUND_URL: "", INBOUND_SECRET: "", ALLOWED_FROM: "", FORWARD_TO: "me@example.com" };
+  await worker.email(message, env, {} as ExecutionContext);
+  expect(calls).toEqual(["reject: Sender not authenticated"]);
 });
