@@ -27,7 +27,10 @@ export const spfPass = (headers: { key: string; value: string }[], from: string)
 
 export default {
   async email(message: ForwardableEmailMessage, env: Env) {
-    // Gmail's "confirm forwarding" code has to reach a human.
+    const mail = await PostalMime.parse(message.raw);
+    if (!spfPass(mail.headers, message.from)) return message.setReject("Sender not authenticated");
+
+    // Gmail's "confirm forwarding" code has to reach a human; checked only once SPF vouches for it.
     if (message.from === "forwarding-noreply@google.com") {
       await message.forward(env.FORWARD_TO);
       return;
@@ -35,9 +38,6 @@ export default {
 
     const allowed = env.ALLOWED_FROM.split(",").map((a) => a.trim().toLowerCase());
     if (!allowed.includes(baseAddress(message.from))) return message.setReject("Sender not allowed");
-
-    const mail = await PostalMime.parse(message.raw);
-    if (!spfPass(mail.headers, message.from)) return message.setReject("Sender not authenticated");
 
     const response = await fetch(env.INBOUND_URL, {
       method: "POST",
