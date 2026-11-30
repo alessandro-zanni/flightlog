@@ -71,7 +71,7 @@
 - **Informativa privacy** (1.2.0): `/privacy`, pubblica (in `PUBLIC_ROUTES`), linkata da login e footer. L'email
   di contatto viene da `PRIVACY_CONTACT_EMAIL`, impostata su entrambi i progetti Vercel (ambiente Production):
   il repo è pubblico e l'email non deve finire nella history.
-- **Redesign** (2026-11-30): stile "carta d'imbarco morbida" su un cielo caldo (sistema in `DESIGN.md`), al posto
+- **Redesign** (1.5.0, 2026-11-30): stile "carta d'imbarco morbida" su un cielo caldo (sistema in `DESIGN.md`), al posto
   della segnaletica d'aeroporto del restyling #3, da tre immagini di riferimento scelte da Alessandro. Card bianche
   traslucide, Outfit, un solo accento verde; il prossimo volo è un biglietto con tacche, il globo è chiaro e le
   righe disegnano la rotta. I filtri sono pillole-link (restano nell'URL, senza bottone). Le icone dell'app escono
