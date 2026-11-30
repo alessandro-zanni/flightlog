@@ -250,7 +250,7 @@ Depth is atmospheric: the sky is the ground, cards are frosted glass above it. C
 
 ## Shapes
 
-Soft and round everywhere. Cards have 28px corners, fields and inline notices 16px, and everything small and interactive is a full pill (buttons, badges, the filters summary, the delete button) or a circle (the Plate mark, the back-link disc, airport dots). The ticket's only straight line is its dashed perforation (2px dashed hairline) between the route and the stub. Routes are drawn as dotted leaf lines (2px, leaf at 45%) with the Plate in the middle; written routes use the drawn arrow pictogram in muted grey.
+Soft and round everywhere. Cards have 28px corners, fields and inline notices 16px, and everything small and interactive is a full pill (buttons, badges, the filters summary, the delete button) or a circle (the Plate mark, the back-link disc, airport dots). The ticket's only straight line is its dashed perforation (2px dashed hairline) between the route and the stub, with a 14px half-circle notch bitten out of each edge at the tear line. Routes are drawn as dotted leaf lines (2px, leaf at 45%) with the Plate in the middle, in tickets, headings and list rows alike; city pairs under a route use the drawn arrow pictogram in muted grey.
 
 **The Three Radii Rule.** 28px, 16px, or fully round. No square corners and no in-between radii.
 
@@ -266,7 +266,7 @@ Calm, black, round.
 
 ### Badges
 - **Active status** (booked, checked in, flown): leaf mist fill, deep leaf text, pill.
-- **Cancelled:** blush fill, brick text, pill; the row's route is struck through in muted grey.
+- **Cancelled:** blush fill, brick text, pill; the row's route line turns muted grey (codes, dots and a grey Plate).
 - **Countdown** ("in 3 days"): solid deep leaf, white text, top right of the ticket.
 
 ### Cards / Containers
@@ -287,20 +287,20 @@ Calm, black, round.
 - **Footer:** two muted 0.875rem links, right aligned.
 
 ### Ticket (signature)
-The next departure, shown only in the week before it. Airline and flight number in muted text with the countdown badge opposite; the route at display size as `BLQ ····(plane)···· BCN`, the Plate at 44-52px with the plane turned toward the destination; city names under each code; then a dashed perforation and a stub of caption/value cells (date, departure, gate) laid out left, centre, right.
+The next departure, shown only in the week before it. Airline and flight number in muted text with the countdown badge opposite; the route at display size as `BLQ ····(plane)···· BCN`, the Plate at 44-52px with the plane turned toward the destination; city names under each code; then a dashed perforation with a half-circle notch at each edge and a stub of caption/value cells (date, departure, gate) laid out left, centre, right. The pass is two halves (route and stub) masked at the tear line; its shadow is a `drop-shadow` on the whole pass so it follows the notches, and it carries no backdrop blur.
 
 ### Globe and the lit route (signature)
 A pale globe in a card: chalk land, misted blue ocean, white airport dots outlined in ink, routes as leaf great-circle arcs. Hovering or focusing a list row lights its route (full leaf, thicker) and dims the others; on a flight page that flight's route is lit and the rest go muted grey. Airport codes appear in small white pills with the pin shadow.
 
 ### Filters disclosure
-A card holding a pill summary (chevron that turns 90 degrees when open, white wash on hover) over a plain GET form of fields and a black Filter pill. Closed by default; open while a filter is active.
+A card at the top of the list column holding a pill summary (chevron that turns 90 degrees when open, white wash on hover). Inside: a search field (submits on Enter, keeps the other filters as hidden inputs), then one row of pill chips each for When, Year and Airline. Each chip is a plain link that sets its value in the URL and keeps the others; the current value is an ink pill with white text, the rest are white pills with a hairline edge. Rows scroll sideways instead of wrapping. Closed by default; open while a filter is active.
 
 ## Do's and Don'ts
 
 ### Do:
 - **Do** put every piece of content in a frosted card (28px, 72% white, warm card-lift shadow) over the fixed sky.
 - **Do** keep leaf green for the plane, routes, live status and focus; use deep leaf whenever green carries text.
-- **Do** draw routes: the dotted line with the Plate for headings and tickets, the drawn arrow pictogram in muted grey inside rows.
+- **Do** draw routes: the dotted line with the Plate for headings, tickets and list rows; the drawn arrow pictogram in muted grey for city pairs.
 - **Do** make primary actions black pills with white text, and put any arrow or plus as a drawn 24-unit SVG pictogram.
 - **Do** keep list columns fixed and drop the lowest-priority column on narrow screens instead of reflowing.
 - **Do** keep delete alone and far from Save: an outlined pill that opens a disclosure, then a solid red confirm.
