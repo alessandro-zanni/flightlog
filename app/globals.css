@@ -1,76 +1,109 @@
 @import "tailwindcss";
 
-/* Airport sign system: yellow is reserved for wayfinding (next flight, primary action, lit route). */
+/* Soft boarding passes on a warm sky: translucent white cards, warm ink, one leaf-green accent. */
 @theme {
-  --color-sign: #ffcc00;
-  --color-sign-deep: #e6b800;
-  --color-ink: #0b0b0b;
-  --color-panel: #1a1a1a;
-  --color-panel-line: #333333;
-  --color-muted: #4a4a4a;
-  --color-muted-dark: #b5b5b5;
-  --color-rule: #e6e6e6;
-  --color-alert: #c8102e;
-  --font-sans: var(--font-hanken), ui-sans-serif, system-ui, sans-serif;
+  --color-ink: #1d1b19;
+  --color-muted: #6a625c;
+  --color-line: rgb(29 27 25 / 0.09);
+  --color-leaf: #4d8c2c;
+  --color-leaf-deep: #2f6516;
+  --color-leaf-soft: #e2eed6;
+  --color-alert: #b8323f;
+  --color-alert-soft: #f8e0e2;
+  --font-sans: var(--font-outfit), ui-sans-serif, system-ui, sans-serif;
 }
 
-/* Signs don't invert at night: one light reading ground, black sign panels. */
+/* A daylight app: one light scheme, the sky never turns to night. */
 :root {
   color-scheme: light;
 }
 
 body {
-  background: #ffffff;
+  background: #f3ece6;
   color: var(--color-ink);
   font-family: var(--font-sans);
   font-variant-numeric: tabular-nums;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* The sky stays put while the page scrolls: a fixed layer, since iOS ignores background-attachment: fixed. */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(180deg, #dfe6ea 0%, #ece7e2 32%, #f6e4d6 68%, #f4d8da 100%);
+}
+
+/* The one container: a frosted card that lets the sky through. */
+@utility card {
+  border: 1px solid rgb(255 255 255 / 0.75);
+  border-radius: 28px;
+  background: rgb(255 255 255 / 0.72);
+  backdrop-filter: blur(20px) saturate(1.2);
+  box-shadow: 0 24px 48px -28px rgb(92 64 52 / 0.28);
+}
+
+/* Inputs and selects: soft rounded wells inside a card. */
+@utility field {
+  display: block;
+  width: 100%;
+  border: 1px solid var(--color-line);
+  border-radius: 16px;
+  background: rgb(255 255 255 / 0.9);
+  color: var(--color-ink);
+  padding: 0.7rem 0.9rem;
+  font-size: 1.0625rem;
+  &:hover {
+    border-color: rgb(29 27 25 / 0.2);
+  }
+  &:focus-visible {
+    border-color: var(--color-leaf);
+  }
 }
 
 ::selection {
-  background: var(--color-sign);
+  background: var(--color-leaf-soft);
   color: var(--color-ink);
 }
 
 :focus-visible {
-  outline: 3px solid var(--color-sign);
-  outline-offset: 2px;
-  box-shadow: 0 0 0 5px var(--color-ink);
+  outline: 2px solid var(--color-leaf);
+  outline-offset: 3px;
 }
 
 input {
-  caret-color: var(--color-ink);
+  caret-color: var(--color-leaf);
 }
 
 input::placeholder {
-  color: var(--color-muted);
+  color: #746c66;
 }
 
-/* Airport code on the globe: a small black sign plate, not the library's white bubble. */
+/* Airport code on the globe: a small white pill. */
 .globe-label .maplibregl-popup-tip {
   display: none;
 }
 .globe-label .maplibregl-popup-content {
-  padding: 4px 8px;
-  box-shadow: none;
-  border-radius: 0;
-  background: var(--color-ink);
-  font: 800 1rem/1 var(--font-sans);
-  letter-spacing: -0.025em;
-  color: #ffffff;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: #ffffff;
+  box-shadow: 0 6px 16px -8px rgb(92 64 52 / 0.4);
+  font: 600 0.875rem/1.2 var(--font-sans);
+  color: var(--color-ink);
 }
 
-/* Map credits as a small black sign, not the library's white rounded pill. Scoped under the map
-   because the library's stylesheet loads later, with the map chunk. */
+/* Map credits as a quiet pill. Scoped under the map because the library's stylesheet loads later. */
 .maplibregl-map .maplibregl-ctrl.maplibregl-ctrl-attrib {
-  border-radius: 0;
-  background: var(--color-ink);
-  color: var(--color-muted-dark);
+  border-radius: 999px;
+  background: rgb(255 255 255 / 0.8);
+  color: var(--color-muted);
 }
 .maplibregl-map .maplibregl-ctrl-attrib a {
   color: inherit;
 }
 .maplibregl-map .maplibregl-ctrl-attrib-button {
-  border-radius: 0;
+  border-radius: 999px;
   background-color: transparent;
-  filter: invert(1);
 }

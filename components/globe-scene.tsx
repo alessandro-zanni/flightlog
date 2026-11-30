@@ -13,26 +13,26 @@ type Point = { lat: number; lon: number };
 export type GlobeRoute = { key: string; from: Point; to: Point };
 export type GlobeAirport = Point & { code: string };
 
-// Free CARTO vector tiles (OSM data), recoloured to the sign system: ocean in panel black, land a step above.
-const STYLE = "https://basemaps.cartocdn.com/gl/dark-matter-gl-style/style.json";
-const CARTO_LAND = "#0e0e0e";
-const CARTO_WATER = "#2C353C";
-const LAND = "#333333";
-const OCEAN = "#1a1a1a";
+// Free CARTO vector tiles (OSM data), the light style recoloured to the sky: pale land, soft blue sea.
+const STYLE = "https://basemaps.cartocdn.com/gl/positron-gl-style/style.json";
+const CARTO_LAND = "#fafaf8";
+const CARTO_WATER = "#d4dadc";
+const LAND = "#fbfaf7";
+const OCEAN = "#cddbe5";
 
 // A faint halo around the globe, gone once zoomed into the street map; no sky colour behind it.
 const SKY: SkySpecification = {
   "sky-color": "transparent",
   "horizon-color": "transparent",
   "fog-color": "transparent",
-  "atmosphere-blend": ["interpolate", ["linear"], ["zoom"], 0, 0.35, 5, 0.35, 7, 0],
+  "atmosphere-blend": ["interpolate", ["linear"], ["zoom"], 0, 0.6, 5, 0.6, 7, 0],
 };
 
-// Yellow only marks routes (DESIGN.md).
+// Leaf green marks routes (DESIGN.md).
 type RGBA = [number, number, number, number];
-const SIGN: RGBA = [255, 204, 0, 255];
-const DIM: RGBA = [255, 204, 0, 51];
-const MUTED: RGBA = [106, 106, 106, 255];
+const LIT: RGBA = [77, 140, 44, 255];
+const DIM: RGBA = [77, 140, 44, 56];
+const MUTED: RGBA = [106, 98, 92, 110];
 // Arc height as a share of the route's length: long hauls climb higher.
 const ARC_HEIGHT = 0.3;
 
@@ -48,7 +48,7 @@ const boundsOf = (points: Point[]) =>
 // One route lit, the rest muted (flight page) or dimmed under the pointer (list hover); the lit one drawn last.
 function routeArcs(routes: GlobeRoute[], lit: string | undefined, dimmed: boolean) {
   const color = (r: GlobeRoute) => {
-    if (!lit || r.key === lit) return SIGN;
+    if (!lit || r.key === lit) return LIT;
     return dimmed ? DIM : MUTED;
   };
   return new ArcLayer<GlobeRoute, { beforeId: string }>({
@@ -61,7 +61,7 @@ function routeArcs(routes: GlobeRoute[], lit: string | undefined, dimmed: boolea
     getTargetPosition: (r) => [r.to.lon, r.to.lat],
     getSourceColor: color,
     getTargetColor: color,
-    getWidth: (r) => (r.key === lit ? 3 : 1.5),
+    getWidth: (r) => (r.key === lit ? 3.5 : 2),
     getHeight: ARC_HEIGHT,
     // MapLibre's context has no multisampling, so the arcs smooth their own edges.
     antialiasing: true,
@@ -142,11 +142,11 @@ export default function GlobeScene({
         id: "airports",
         type: "circle",
         source: "airports",
-        paint: { "circle-color": "#ffffff", "circle-radius": 3.5, "circle-stroke-color": "#0b0b0b", "circle-stroke-width": 1 },
+        paint: { "circle-color": "#ffffff", "circle-radius": 3.5, "circle-stroke-color": "#1d1b19", "circle-stroke-width": 1.25 },
       });
       m.addControl(arcs);
 
-      // Hovering an airport shows its code on a small black sign plate.
+      // Hovering an airport shows its code on a small white pill.
       const label = new Popup({ closeButton: false, closeOnClick: false, className: "globe-label", offset: 10 });
       m.on("mouseenter", "airports", (e) => {
         const f = e.features?.[0];
@@ -212,7 +212,7 @@ export default function GlobeScene({
     <div
       aria-hidden
       // Opaque: around a zoomed-out globe the canvas is transparent and would show the SVG map underneath.
-      className={`absolute inset-0 bg-ink transition-opacity duration-500 ${ready ? "opacity-100" : "opacity-0"}`}
+      className={`absolute inset-0 bg-[#f7f2ec] transition-opacity duration-500 ${ready ? "opacity-100" : "opacity-0"}`}
     >
       <div ref={box} className="size-full" />
     </div>

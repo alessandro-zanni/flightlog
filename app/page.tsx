@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { signOut } from "@/app/actions";
-import { Plane, Plate, Plus, Route, SignArrow } from "@/components/pictograms";
+import { Chevron, Plane, Plate, Plus, Route, RouteLine } from "@/components/pictograms";
 import { routeKey, WorldMap } from "@/components/world-map";
 import { refreshDepartures } from "@/lib/departure";
 import { active, airports, counts, FLIGHT_COLUMNS, filterFlights, stats, type Flight, type FlightFilter } from "@/lib/flights";
@@ -22,8 +22,8 @@ function routeHighlightCss(flights: Flight[]) {
   ].join("\n");
 }
 
-const field = "block w-full rounded-none border-2 border-ink bg-white px-3 py-2.5 text-lg";
-const label = "block text-sm font-semibold";
+const label = "mb-1.5 block text-sm font-medium text-muted";
+const hm = (time?: string | null) => time?.slice(0, 5);
 
 export default async function Home({ searchParams }: Readonly<PageProps<"/">>) {
   const params = await searchParams;
@@ -59,22 +59,30 @@ export default async function Home({ searchParams }: Readonly<PageProps<"/">>) {
   ];
   const years = Map.groupBy(past, (f) => f.date.slice(0, 4));
 
+  const badge = (f: Flight) => (
+    <span
+      className={`mt-1 inline-block rounded-full px-2 py-0.5 text-xs font-medium ${
+        active(f) ? "bg-leaf-soft text-leaf-deep" : "bg-alert-soft text-alert"
+      }`}
+    >
+      {t[f.status ?? "booked"]}
+    </span>
+  );
+
   const row = (f: Flight & { id: number }, upcomingRow: boolean) => (
     <li key={f.id}>
       <Link
         href={`/flights/${f.id}`}
         data-row={routeKey(f)}
-        className="grid grid-cols-[4.5rem_1fr_auto] items-center gap-x-4 border-b border-rule px-4 py-3 hover:bg-sign focus-visible:bg-sign sm:grid-cols-[5rem_1fr_7rem_5rem_6rem]"
+        className="grid grid-cols-[4.5rem_1fr_auto] items-center gap-x-4 px-5 py-3.5 transition-colors hover:bg-leaf-soft/70 focus-visible:bg-leaf-soft/70 focus-visible:outline-offset-[-2px] sm:grid-cols-[5rem_1fr_7rem_5rem_6rem]"
       >
         {/* Fixed columns: date, route, airline, then flight number and PNR on wider screens. */}
         <span className="text-sm text-muted">
           {date(f.date, { day: "numeric", month: "short" })}
-          {(upcomingRow || !active(f)) && (
-            <span className="block text-xs font-semibold tracking-wide text-ink uppercase">{t[f.status ?? "booked"]}</span>
-          )}
+          {(upcomingRow || !active(f)) && <span className="block">{badge(f)}</span>}
         </span>
         <span className="min-w-0">
-          <span className={`block font-extrabold ${active(f) ? "" : "text-muted line-through"}`}>
+          <span className={`block text-lg font-semibold ${active(f) ? "" : "text-muted line-through"}`}>
             <Route from={f.from} to={f.to} sep={t.routeTo} />
           </span>
           <span className="block truncate text-sm text-muted">
@@ -82,143 +90,145 @@ export default async function Home({ searchParams }: Readonly<PageProps<"/">>) {
           </span>
         </span>
         <span className="text-right text-sm sm:text-left">{f.airline}</span>
-        <span className="hidden text-sm sm:block">{f.flight}</span>
-        <span className="hidden text-sm font-semibold tracking-wide sm:block">{upcomingRow ? f.pnr : ""}</span>
+        <span className="hidden text-sm text-muted sm:block">{f.flight}</span>
+        <span className="hidden text-sm font-medium tracking-wide sm:block">{upcomingRow ? f.pnr : ""}</span>
       </Link>
     </li>
   );
 
+  const group = (title: string, list: (Flight & { id: number })[], upcomingRow: boolean, tone = "") => (
+    <section key={title} className="card overflow-hidden">
+      <h2 className={`px-5 pt-4 pb-1 text-xl font-semibold ${tone}`}>{title}</h2>
+      <ul className="divide-y divide-line">{list.map((f) => row(f, upcomingRow))}</ul>
+    </section>
+  );
+
+  // Ticket cells: whatever is known about the next departure.
+  const ticket = next && [
+    [t.date, date(next.date, { weekday: "short", day: "numeric", month: "short" })],
+    [t.departureTime, hm(next.time)],
+    [t.gate, next.gate],
+  ].filter((c): c is [string, string] => !!c[1]);
+
   return (
-    <main className="flex flex-1 flex-col">
+    <main className="mx-auto flex w-full max-w-7xl flex-1 flex-col gap-4 px-4 pb-4 sm:gap-5 sm:px-6">
       <style>{routeHighlightCss(flights)}</style>
-      <header className="flex h-14 items-center justify-between gap-4 bg-ink px-4 text-white">
-        <span className="flex items-center gap-2 text-lg font-extrabold">
-          <span className="flex size-8 items-center justify-center bg-white text-ink">
+      <header className="flex h-16 items-center justify-between gap-4 pt-[env(safe-area-inset-top)]">
+        <span className="flex items-center gap-2.5 text-xl font-semibold">
+          <Plate className="size-9">
             <Plane className="size-5" />
-          </span>
-          <span>Flightlog</span>
+          </Plate>
+          Flightlog
         </span>
         <Link
-            href="/flights/new"
-            className="flex shrink-0 items-center gap-2 border-2 border-sign px-3 py-1.5 text-sm font-semibold text-sign hover:bg-sign hover:text-ink"
-          >
-            <Plus className="size-4" />
-            {t.add}
-          </Link>
+          href="/flights/new"
+          className="flex shrink-0 items-center gap-1.5 rounded-full bg-ink px-4 py-2.5 text-sm font-medium text-white transition-colors hover:bg-ink/85"
+        >
+          <Plus className="size-4" />
+          {t.add}
+        </Link>
       </header>
 
-      {next && (
-        <Link
-          href={`/flights/${next.id}`}
-          className="sticky top-0 z-10 grid grid-cols-[3.5rem_1fr_3.5rem] items-center gap-x-4 bg-sign px-4 py-4 text-ink hover:bg-sign-deep sm:grid-cols-[4.5rem_1fr_4.5rem]"
-        >
-          <Plate className="size-14 sm:size-18">
-            <Plane className="size-9 sm:size-12" />
-          </Plate>
-          <span className="min-w-0">
-            <span className="block text-[3.5rem] leading-none font-extrabold tracking-tight sm:text-7xl">{next.to}</span>
-            <span className="mt-1 block text-base font-semibold sm:text-lg">
-              {city(next.to)} · {date(next.date, { weekday: "short", day: "numeric", month: "short" })}
-            </span>
-            <span className="block text-base sm:text-lg">
-              {next.flight ?? next.airline}
-              {next.gate && ` · ${t.gate} ${next.gate}`} · <strong className="font-extrabold">{inDays(daysBetween(now, next.date))}</strong>
+      {next && ticket && (
+        <Link href={`/flights/${next.id}`} className="card block p-5 transition-shadow hover:shadow-[0_28px_56px_-28px_rgb(92_64_52/0.4)] sm:p-7">
+          <span className="flex items-center justify-between gap-4">
+            <span className="truncate text-muted">{[next.airline, next.flight].filter(Boolean).join(" · ")}</span>
+            <span className="shrink-0 rounded-full bg-leaf-deep px-3 py-1 text-sm font-medium text-white">
+              {inDays(daysBetween(now, next.date))}
             </span>
           </span>
-          {/* The arrow is locked to the edge it points past, as on an overhead sign. */}
-          <Plate className="size-14 sm:size-18">
-            <SignArrow className="size-9 sm:size-12" />
-          </Plate>
+          <span className="mt-4 block text-5xl leading-none font-semibold tracking-tight sm:text-6xl lg:text-7xl">
+            <RouteLine from={next.from} to={next.to} sep={t.routeTo} plate="size-11 sm:size-13" />
+          </span>
+          <span className="mt-2 flex justify-between gap-4 text-muted">
+            <span className="truncate">{city(next.from)}</span>
+            <span className="truncate text-right">{city(next.to)}</span>
+          </span>
+          {/* Perforation: the stub below the tear line carries the boarding details. */}
+          <span className="mt-5 flex justify-between gap-4 border-t-2 border-dashed border-line pt-4 whitespace-nowrap">
+            {ticket.map(([k, v], i) => (
+              <span key={k} className={i === ticket.length - 1 && i > 0 ? "text-right" : i === 1 ? "text-center" : ""}>
+                <span className="block text-sm text-muted">{k}</span>
+                <span className="block text-lg font-semibold">{v}</span>
+              </span>
+            ))}
+          </span>
         </Link>
       )}
 
-      {data.length > 0 && (
-        // Closed by default so the map gets the room on a phone; open while a filter is active.
-        <details open={filtered} className="group border-b border-rule">
-          <summary className="flex cursor-pointer list-none items-center gap-2 px-4 py-3 font-semibold hover:bg-sign [&::-webkit-details-marker]:hidden">
-            <SignArrow className="size-4 transition-transform group-open:rotate-90" />
-            {t.filters}
-          </summary>
-          {/* A plain GET form: the filters live in the URL, so a filtered view can be shared and Back undoes it. */}
-          <form className="grid grid-cols-2 items-end gap-x-3 gap-y-4 px-4 pb-4 lg:grid-cols-[minmax(0,2fr)_repeat(3,minmax(0,1fr))_auto]">
-            <label className="col-span-2 lg:col-span-1">
-              <span className={label}>{t.search}</span>
-              <input className={field} type="search" name="q" defaultValue={filter.q} placeholder={t.searchHint} />
-            </label>
-            <label>
-              <span className={label}>{t.year}</span>
-              <select className={field} name="year" defaultValue={filter.year}>
-                <option value="">{t.allYears}</option>
-                {yearOptions.map((y) => <option key={y}>{y}</option>)}
-              </select>
-            </label>
-            <label>
-              <span className={label}>{t.airline}</span>
-              <select className={field} name="airline" defaultValue={filter.airline}>
-                <option value="">{t.allAirlines}</option>
-                {airlineOptions.map((a) => <option key={a}>{a}</option>)}
-              </select>
-            </label>
-            <label>
-              <span className={label}>{t.when}</span>
-              <select className={field} name="when" defaultValue={filter.when}>
-                <option value="">{t.anyTime}</option>
-                <option value="upcoming">{t.upcoming}</option>
-                <option value="past">{t.past}</option>
-              </select>
-            </label>
-            <span className="flex items-center gap-4">
-              <button type="submit" className="bg-ink px-4 py-3 text-lg font-semibold text-white hover:bg-sign hover:text-ink">
-                {t.filter}
-              </button>
-              {filtered && <Link href="/" className="text-sm font-semibold underline hover:bg-sign">{t.clear}</Link>}
-            </span>
-          </form>
-        </details>
-      )}
 
       {data.length === 0 ? (
-        <p className="mx-auto max-w-md px-4 py-16 text-center text-lg">{t.empty}</p>
+        <p className="card mx-auto max-w-md px-6 py-12 text-center text-lg">{t.empty}</p>
       ) : (
-        <div className="lg:grid lg:grid-cols-2 lg:items-start">
-          <section className={`lg:sticky ${next ? "lg:top-41" : "lg:top-0"}`}>
-            {/* Map and figures fit under the band on a laptop screen, so the lit route stays in view. */}
-            <WorldMap flights={counted} label={t.mapLabel} className="max-lg:h-[60dvh] lg:max-h-[calc(100dvh-26rem)]" />
-            {/* A directory sign: each figure set like a gate number, its label on the same line. */}
-            <dl className="grid grid-cols-2 bg-ink text-white">
+        <div className="grid gap-4 sm:gap-5 lg:grid-cols-[5fr_7fr] lg:items-start">
+          <section className="flex flex-col gap-4 sm:gap-5 lg:sticky lg:top-4">
+            {/* Map and figures fit a laptop screen, so the lit route stays in view while hovering the list. */}
+            <div className="card overflow-hidden p-0">
+              <WorldMap flights={counted} label={t.mapLabel} className="max-lg:h-[55dvh] lg:max-h-[calc(100dvh-20rem)]" />
+            </div>
+            <dl className="card grid grid-cols-2 gap-x-4 gap-y-5 px-5 py-5 sm:grid-cols-3">
               {figures.map(([value, label]) => (
-                <div
-                  key={label}
-                  className="flex flex-wrap items-baseline gap-x-3 border-t border-panel-line px-4 py-2.5 odd:border-r"
-                >
-                  <dt className="order-2 text-lg font-semibold text-muted-dark">{label}</dt>
-                  <dd className="order-1 text-5xl leading-none sm:text-[3.5rem] font-extrabold tracking-tight">{number(value)}</dd>
+                <div key={label}>
+                  <dt className="text-sm text-muted">{label}</dt>
+                  <dd className="text-4xl leading-tight font-semibold tracking-tight">{number(value)}</dd>
                 </div>
               ))}
             </dl>
           </section>
 
-          <section className="lg:border-l lg:border-rule">
-            {flights.length === 0 && <p className="px-4 py-16 text-center text-lg">{t.noMatch}</p>}
-            {upcoming.length > 0 && (
-              <>
-                <h2 className="bg-ink px-4 py-2 font-extrabold text-sign">{t.upcoming}</h2>
-                <ul>{upcoming.map((f) => row(f, true))}</ul>
-              </>
-            )}
-            {[...years].map(([year, list]) => (
-              <div key={year}>
-                <h2 className="bg-ink px-4 py-2 font-extrabold text-white">{year}</h2>
-                <ul>{list.map((f) => row(f, false))}</ul>
-              </div>
-            ))}
-          </section>
+          <div className="flex flex-col gap-4 sm:gap-5">
+            {/* Closed by default so the list starts high on a phone; open while a filter is active. */}
+            <details open={filtered} className="group card px-2 py-1.5 open:pb-4">
+              <summary className="flex w-fit cursor-pointer list-none items-center gap-2 rounded-full px-3 py-2 font-medium hover:bg-white/80 [&::-webkit-details-marker]:hidden">
+                <Chevron className="size-4 motion-safe:transition-transform group-open:rotate-90" />
+                {t.filters}
+              </summary>
+              {/* A plain GET form: the filters live in the URL, so a filtered view can be shared and Back undoes it. */}
+              <form className="mt-2 grid grid-cols-2 items-end gap-x-3 gap-y-4 px-3 lg:grid-cols-[minmax(0,2fr)_repeat(3,minmax(0,1fr))_auto]">
+                <label className="col-span-2 lg:col-span-1">
+                  <span className={label}>{t.search}</span>
+                  <input className="field" type="search" name="q" defaultValue={filter.q} placeholder={t.searchHint} />
+                </label>
+                <label>
+                  <span className={label}>{t.year}</span>
+                  <select className="field" name="year" defaultValue={filter.year}>
+                    <option value="">{t.allYears}</option>
+                    {yearOptions.map((y) => <option key={y}>{y}</option>)}
+                  </select>
+                </label>
+                <label>
+                  <span className={label}>{t.airline}</span>
+                  <select className="field" name="airline" defaultValue={filter.airline}>
+                    <option value="">{t.allAirlines}</option>
+                    {airlineOptions.map((a) => <option key={a}>{a}</option>)}
+                  </select>
+                </label>
+                <label className="col-span-2 lg:col-span-1">
+                  <span className={label}>{t.when}</span>
+                  <select className="field" name="when" defaultValue={filter.when}>
+                    <option value="">{t.anyTime}</option>
+                    <option value="upcoming">{t.upcoming}</option>
+                    <option value="past">{t.past}</option>
+                  </select>
+                </label>
+                <span className="flex items-center gap-4">
+                  <button type="submit" className="rounded-full bg-ink px-6 py-3 font-medium text-white transition-colors hover:bg-ink/85">
+                    {t.filter}
+                  </button>
+                  {filtered && <Link href="/" className="text-sm font-medium text-muted underline underline-offset-4 hover:text-ink">{t.clear}</Link>}
+                </span>
+              </form>
+            </details>
+            {flights.length === 0 && <p className="card px-6 py-12 text-center text-lg">{t.noMatch}</p>}
+            {upcoming.length > 0 && group(t.upcoming, upcoming, true, "text-leaf-deep")}
+            {[...years].map(([year, list]) => group(year, list, false))}
+          </div>
         </div>
       )}
-      <footer className="mt-auto flex justify-end gap-6 bg-ink px-4 py-3">
-        <Link href="/privacy" className="text-sm text-muted-dark hover:text-white">{t.privacy}</Link>
+      <footer className="mt-auto flex justify-end gap-6 px-1 pt-4 pb-[env(safe-area-inset-bottom)]">
+        <Link href="/privacy" className="text-sm text-muted hover:text-ink">{t.privacy}</Link>
         <form action={signOut}>
-          <button type="submit" className="text-sm text-muted-dark hover:text-white">{t.signOut}</button>
+          <button type="submit" className="text-sm text-muted hover:text-ink">{t.signOut}</button>
         </form>
       </footer>
     </main>

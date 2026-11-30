@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
-import { Arrow } from "@/components/pictograms";
+import { BackLink } from "@/app/flights/flight-form";
 import { getI18n } from "@/lib/i18n";
 
 // The language follows the browser, read on every request like the other pages.
@@ -134,23 +133,18 @@ export default async function PrivacyPage() {
   const { locale, date } = await getI18n();
   const n = locale === "it" ? it : en;
   return (
-    <main className="flex flex-1 flex-col">
-      <header className="flex h-14 items-center bg-ink px-4 text-white">
-        <Link href="/" className="flex items-center gap-2 font-semibold hover:text-sign">
-          <Arrow className="size-5 rotate-180" />
-          Flightlog
-        </Link>
+    <main className="mx-auto flex w-full max-w-3xl flex-1 flex-col gap-5 px-4 pb-6 sm:px-6">
+      <header className="flex h-16 items-center pt-[env(safe-area-inset-top)]">
+        <BackLink href="/" label="Flightlog" />
       </header>
-      <div className="bg-sign px-4 py-6">
-        <h1 className="text-4xl leading-none font-extrabold tracking-tight">{n.title}</h1>
-      </div>
-      <article className="mx-auto w-full max-w-2xl px-4 py-8">
+      <h1 className="px-1 text-4xl leading-tight font-semibold tracking-tight text-balance">{n.title}</h1>
+      <article className="card px-5 py-6 leading-relaxed sm:px-8 sm:py-8">
         <p className="text-sm text-muted">
           {n.updated}: {date(UPDATED, { dateStyle: "long" })}
         </p>
         {n.sections.map((s) => (
-          <section key={s.h} className="mt-8">
-            <h2 className="text-lg font-semibold">{s.h}</h2>
+          <section key={s.h} className="mt-8 max-w-[68ch]">
+            <h2 className="text-lg font-semibold text-balance">{s.h}</h2>
             {s.p.map((p) => (
               <p key={p} className="mt-3">{p}</p>
             ))}
