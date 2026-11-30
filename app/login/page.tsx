@@ -6,38 +6,38 @@ import { getI18n } from "@/lib/i18n";
 // Reads the session on every request: blocking on the server is fine for a personal app.
 export const instant = false;
 
-const field = "block w-full border-2 border-ink bg-white px-3 py-2.5 text-lg";
+const label = "mb-1.5 block text-sm font-medium text-muted";
 
 export default async function LoginPage({ searchParams }: Readonly<PageProps<"/login">>) {
   const [{ error }, { t }] = await Promise.all([searchParams, getI18n()]);
   return (
-    <main className="flex flex-1 flex-col">
-      <div className="flex items-center gap-4 bg-sign px-4 py-6">
-        <Plate>
-          <Plane className="size-9" />
-        </Plate>
-        <h1 className="text-5xl leading-none font-extrabold tracking-tight">Flightlog</h1>
-      </div>
-      <form action={signIn} className="mx-auto flex w-full max-w-sm flex-col gap-4 px-4 py-10">
+    <main className="flex flex-1 flex-col items-center justify-center px-4 py-10">
+      <form action={signIn} className="card flex w-full max-w-sm flex-col gap-4 p-6 sm:p-8">
+        <div className="mb-2 flex flex-col items-center gap-4 text-center">
+          <Plate className="size-16">
+            <Plane className="size-9" />
+          </Plate>
+          <h1 className="text-4xl leading-none font-semibold tracking-tight">Flightlog</h1>
+        </div>
         <label>
-          <span className="block text-sm font-semibold">{t.email}</span>
-          <input className={field} name="email" type="email" autoComplete="email" required />
+          <span className={label}>{t.email}</span>
+          <input className="field" name="email" type="email" autoComplete="email" required />
         </label>
         <label>
-          <span className="block text-sm font-semibold">{t.password}</span>
-          <input className={field} name="password" type="password" autoComplete="current-password" required />
+          <span className={label}>{t.password}</span>
+          <input className="field" name="password" type="password" autoComplete="current-password" required />
         </label>
         {error && (
-          <p role="alert" className="border-2 border-alert px-3 py-2 font-semibold text-alert">
+          <p role="alert" className="rounded-2xl bg-alert-soft px-4 py-3 font-medium text-alert">
             {t.wrongLogin}
           </p>
         )}
-        <button type="submit" className="mt-2 flex items-center justify-center gap-3 bg-ink px-4 py-3.5 text-lg font-semibold text-white hover:bg-sign hover:text-ink">
+        <button type="submit" className="mt-2 flex items-center justify-center gap-3 rounded-full bg-ink px-4 py-4 text-lg font-medium text-white transition-colors hover:bg-ink/85">
           {t.signIn}
           <Arrow className="size-5" />
         </button>
-        <Link href="/privacy" className="mt-4 self-center text-sm text-muted underline hover:text-ink">{t.privacy}</Link>
       </form>
+      <Link href="/privacy" className="mt-6 text-sm text-muted underline underline-offset-4 hover:text-ink">{t.privacy}</Link>
     </main>
   );
 }

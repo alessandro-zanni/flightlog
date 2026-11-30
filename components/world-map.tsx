@@ -51,9 +51,9 @@ export function WorldMap({
 
   // The flat map is what loads first and what stays when there is no WebGL; the globe fades in over it.
   return (
-    <div role="img" aria-label={label} className="relative bg-ink">
-      <svg viewBox={`0 0 ${W} ${H}`} className={`block w-full bg-ink ${className}`} aria-hidden>
-        <path d={path(land) ?? ""} className="fill-panel stroke-ink" strokeWidth={1} />
+    <div role="img" aria-label={label} className="relative bg-[#d7e2ea]">
+      <svg viewBox={`0 0 ${W} ${H}`} className={`block w-full bg-[#d7e2ea] ${className}`} aria-hidden>
+        <path d={path(land) ?? ""} className="fill-[#fbfaf7] stroke-[#d7e2ea]" strokeWidth={1} />
         {/* The highlighted route is drawn last so no other route covers it. */}
         {[...routes].sort(([a], [b]) => Number(a === highlight) - Number(b === highlight)).map(([key, coordinates]) => (
           <path
@@ -61,7 +61,7 @@ export function WorldMap({
             data-route={key}
             d={path({ type: "LineString", coordinates }) ?? ""}
             className={`fill-none transition-[stroke-opacity,stroke-width] duration-200 ${
-              highlight && key !== highlight ? "stroke-muted" : "stroke-sign"
+              highlight && key !== highlight ? "stroke-leaf/25" : "stroke-leaf"
             }`}
             strokeWidth={key === highlight ? 4 : 2}
             strokeLinecap="round"
@@ -69,7 +69,7 @@ export function WorldMap({
         ))}
         {visited.map((code) => {
           const p = projection([airports[code].lon, airports[code].lat]);
-          return p ? <circle key={code} cx={p[0]} cy={p[1]} r={4} className="fill-white" /> : null;
+          return p ? <circle key={code} cx={p[0]} cy={p[1]} r={4} className="fill-white stroke-ink" strokeWidth={1.25} /> : null;
         })}
       </svg>
       <Globe routes={globeRoutes} airports={globeAirports} highlight={highlight} />

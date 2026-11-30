@@ -1,198 +1,337 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-10-29T13:25:41+00:00",
+  "generatedAt": "2026-11-30T02:15:00+00:00",
   "title": "Design System: Flightlog",
   "extensions": {
     "colorMeta": {
-      "sign": {
-        "role": "primary",
-        "displayName": "Airport Yellow",
-        "canonical": "#ffcc00",
-        "tonalRamp": [
-          "#3d3100",
-          "#665200",
-          "#8f7300",
-          "#b89400",
-          "#e6b800",
-          "#ffcc00",
-          "#ffe066",
-          "#fff5cc"
-        ]
-      },
-      "sign-deep": {
-        "role": "primary",
-        "displayName": "Pressed Yellow",
-        "canonical": "#e6b800",
-        "tonalRamp": [
-          "#332900",
-          "#574600",
-          "#7a6200",
-          "#a38300",
-          "#c9a200",
-          "#e6b800",
-          "#f5d55c",
-          "#fcf0c2"
-        ]
-      },
-      "alert": {
-        "role": "tertiary",
-        "displayName": "Signal Red",
-        "canonical": "#c8102e",
-        "tonalRamp": [
-          "#2e0409",
-          "#550812",
-          "#7f0c1d",
-          "#a50e26",
-          "#c8102e",
-          "#e0485f",
-          "#f19aa7",
-          "#fbe3e7"
-        ]
-      },
       "ink": {
         "role": "neutral",
-        "displayName": "Sign Black",
-        "canonical": "#0b0b0b",
+        "displayName": "Warm Ink",
+        "canonical": "#1d1b19",
         "tonalRamp": [
-          "#0b0b0b",
-          "#1a1a1a",
-          "#333333",
-          "#4a4a4a",
-          "#7a7a7a",
-          "#b5b5b5",
-          "#e6e6e6",
-          "#ffffff"
-        ]
-      },
-      "panel": {
-        "role": "neutral",
-        "displayName": "Panel Black",
-        "canonical": "#1a1a1a",
-        "tonalRamp": [
-          "#0b0b0b",
-          "#1a1a1a",
-          "#333333",
-          "#4a4a4a",
-          "#7a7a7a",
-          "#b5b5b5",
-          "#e6e6e6",
-          "#ffffff"
-        ]
-      },
-      "panel-line": {
-        "role": "neutral",
-        "displayName": "Panel Line",
-        "canonical": "#333333",
-        "tonalRamp": [
-          "#0b0b0b",
-          "#1a1a1a",
-          "#333333",
-          "#4a4a4a",
-          "#7a7a7a",
-          "#b5b5b5",
-          "#e6e6e6",
-          "#ffffff"
+          "#282625",
+          "#43403c",
+          "#5f5954",
+          "#7b736b",
+          "#9b948d",
+          "#bbb8b4",
+          "#dad9d7",
+          "#f3f2f2"
         ]
       },
       "muted": {
         "role": "neutral",
-        "displayName": "Muted Grey",
-        "canonical": "#4a4a4a",
+        "displayName": "Warm Grey",
+        "canonical": "#6a625c",
         "tonalRamp": [
-          "#0b0b0b",
-          "#1a1a1a",
-          "#333333",
-          "#4a4a4a",
-          "#7a7a7a",
-          "#b5b5b5",
-          "#e6e6e6",
-          "#ffffff"
+          "#282625",
+          "#433f3d",
+          "#5e5954",
+          "#7a726b",
+          "#9b938d",
+          "#bbb7b4",
+          "#dad9d7",
+          "#f3f2f2"
         ]
       },
-      "muted-dark": {
+      "line": {
         "role": "neutral",
-        "displayName": "Light Grey Label",
-        "canonical": "#b5b5b5",
+        "displayName": "Hairline",
+        "canonical": "rgb(29 27 25 / 0.09)"
+      },
+      "leaf": {
+        "role": "primary",
+        "displayName": "Leaf Green",
+        "canonical": "#4d8c2c",
         "tonalRamp": [
-          "#0b0b0b",
-          "#1a1a1a",
-          "#333333",
-          "#4a4a4a",
-          "#7a7a7a",
-          "#b5b5b5",
-          "#e6e6e6",
-          "#ffffff"
+          "#23321b",
+          "#385728",
+          "#4d7f33",
+          "#61ab3a",
+          "#84c661",
+          "#afd39c",
+          "#d5e4cd",
+          "#f1f5ef"
         ]
       },
-      "rule": {
-        "role": "neutral",
-        "displayName": "Rule Grey",
-        "canonical": "#e6e6e6",
+      "leaf-deep": {
+        "role": "primary",
+        "displayName": "Deep Leaf",
+        "canonical": "#2f6516",
         "tonalRamp": [
-          "#0b0b0b",
-          "#1a1a1a",
-          "#333333",
-          "#4a4a4a",
-          "#7a7a7a",
-          "#b5b5b5",
-          "#e6e6e6",
-          "#ffffff"
+          "#213418",
+          "#355c23",
+          "#48882a",
+          "#59b82d",
+          "#7dd256",
+          "#abd996",
+          "#d4e7cb",
+          "#f1f6ee"
         ]
       },
-      "ground": {
-        "role": "neutral",
-        "displayName": "Ground White",
-        "canonical": "#ffffff",
+      "leaf-soft": {
+        "role": "primary",
+        "displayName": "Leaf Mist",
+        "canonical": "#e2eed6",
         "tonalRamp": [
-          "#0b0b0b",
-          "#1a1a1a",
-          "#333333",
-          "#4a4a4a",
-          "#7a7a7a",
-          "#b5b5b5",
-          "#e6e6e6",
-          "#ffffff"
+          "#262f1d",
+          "#40522d",
+          "#59783b",
+          "#739f46",
+          "#94bc6c",
+          "#b8cda2",
+          "#d9e2d0",
+          "#f2f5f0"
+        ]
+      },
+      "alert": {
+        "role": "tertiary",
+        "displayName": "Brick Red",
+        "canonical": "#b8323f",
+        "tonalRamp": [
+          "#331a1c",
+          "#59262b",
+          "#832f37",
+          "#b13541",
+          "#cb5c67",
+          "#d69a9f",
+          "#e5cccf",
+          "#f6eff0"
+        ]
+      },
+      "alert-soft": {
+        "role": "tertiary",
+        "displayName": "Blush",
+        "canonical": "#f8e0e2",
+        "tonalRamp": [
+          "#34181b",
+          "#5c2428",
+          "#872b33",
+          "#b72f3a",
+          "#d15761",
+          "#d9969c",
+          "#e7cbcd",
+          "#f6efef"
+        ]
+      },
+      "paper": {
+        "role": "neutral",
+        "displayName": "Paper",
+        "canonical": "#f3ece6",
+        "tonalRamp": [
+          "#2e261e",
+          "#4f3f30",
+          "#735740",
+          "#99704d",
+          "#b69172",
+          "#cab6a5",
+          "#e1d8d1",
+          "#f4f2f0"
+        ]
+      },
+      "sky-top": {
+        "role": "neutral",
+        "displayName": "Sky Top",
+        "canonical": "#dfe6ea",
+        "tonalRamp": [
+          "#22282b",
+          "#364249",
+          "#4a5d68",
+          "#5c7989",
+          "#8099a8",
+          "#adbbc3",
+          "#d4dadd",
+          "#f1f3f3"
+        ]
+      },
+      "sky-high": {
+        "role": "neutral",
+        "displayName": "Sky High",
+        "canonical": "#ece7e2",
+        "tonalRamp": [
+          "#2b2622",
+          "#494036",
+          "#68594a",
+          "#89735c",
+          "#a89480",
+          "#c3b8ad",
+          "#ddd9d4",
+          "#f3f2f1"
+        ]
+      },
+      "sky-low": {
+        "role": "neutral",
+        "displayName": "Sky Peach",
+        "canonical": "#f6e4d6",
+        "tonalRamp": [
+          "#342418",
+          "#5c3c23",
+          "#88532a",
+          "#b86a2e",
+          "#d28c56",
+          "#d9b396",
+          "#e7d7cb",
+          "#f6f2ee"
+        ]
+      },
+      "sky-foot": {
+        "role": "neutral",
+        "displayName": "Sky Rose",
+        "canonical": "#f4d8da",
+        "tonalRamp": [
+          "#331a1c",
+          "#59272a",
+          "#823036",
+          "#af363f",
+          "#ca5e65",
+          "#d59a9e",
+          "#e5ccce",
+          "#f6efef"
+        ]
+      },
+      "card-surface": {
+        "role": "neutral",
+        "displayName": "Frost",
+        "canonical": "rgb(255 255 255 / 0.72)"
+      },
+      "card-edge": {
+        "role": "neutral",
+        "displayName": "Frost Edge",
+        "canonical": "rgb(255 255 255 / 0.75)"
+      },
+      "field-surface": {
+        "role": "neutral",
+        "displayName": "Field Frost",
+        "canonical": "rgb(255 255 255 / 0.9)"
+      },
+      "white": {
+        "role": "neutral",
+        "displayName": "White",
+        "canonical": "#ffffff"
+      },
+      "ocean": {
+        "role": "neutral",
+        "displayName": "Globe Mist",
+        "canonical": "#cddbe5",
+        "tonalRamp": [
+          "#1f272d",
+          "#32424e",
+          "#425d70",
+          "#517895",
+          "#7599b2",
+          "#a7bac8",
+          "#d2dae0",
+          "#f0f3f4"
+        ]
+      },
+      "land": {
+        "role": "neutral",
+        "displayName": "Chalk",
+        "canonical": "#fbfaf7",
+        "tonalRamp": [
+          "#2e2a1f",
+          "#4f4731",
+          "#726541",
+          "#97854f",
+          "#b4a474",
+          "#c9c0a6",
+          "#e0dcd1",
+          "#f4f3f0"
         ]
       }
     },
     "typographyMeta": {
       "display": {
         "displayName": "Display",
-        "purpose": "Destination IATA code in the next-flight band; 4.5rem from 640px."
-      },
-      "figure": {
-        "displayName": "Figure",
-        "purpose": "Totals in the figure directory; 3.5rem from 640px."
+        "purpose": "The route on the next-flight ticket; 3rem, 3.75rem from 640px, 4.5rem from 1024px."
       },
       "headline": {
         "displayName": "Headline",
-        "purpose": "Route or page title in the band on flight pages; 3rem from 640px."
+        "purpose": "Page titles and the figures' values; 3rem from 640px on the flight page."
       },
       "title": {
         "displayName": "Title",
-        "purpose": "Band detail lines, figure labels, buttons, input text."
+        "purpose": "List card headings (year, Upcoming)."
+      },
+      "body-strong": {
+        "displayName": "Body Strong",
+        "purpose": "Airport codes in list-row route lines, ticket stub values, prose section headings."
       },
       "body": {
         "displayName": "Body",
-        "purpose": "List cells, prose, warnings."
+        "purpose": "Running text; prose at line-height 1.625, max 68ch."
       },
       "label": {
         "displayName": "Label",
-        "purpose": "Form labels, Add control, list secondary lines."
+        "purpose": "Field and filter-group labels, captions, footer links, compact pills and filter chips."
+      },
+      "badge": {
+        "displayName": "Badge",
+        "purpose": "Status badges in list rows."
       }
     },
     "shadows": [
       {
-        "name": "focus-halo",
-        "value": "0 0 0 5px #0b0b0b",
-        "purpose": "Ink halo outside the 3px yellow focus outline (offset 2px); the only box-shadow in the system."
+        "name": "card-lift",
+        "value": "0 24px 48px -28px rgb(92 64 52 / 0.28)",
+        "purpose": "Every card."
+      },
+      {
+        "name": "ticket-pass",
+        "value": "filter: drop-shadow(0 22px 22px rgb(92 64 52 / 0.14))",
+        "purpose": "The notched next-flight pass; a drop-shadow so it follows the notches."
+      },
+      {
+        "name": "ticket-pass-hover",
+        "value": "filter: drop-shadow(0 26px 26px rgb(92 64 52 / 0.22))",
+        "purpose": "The pass on hover (200ms ease-out)."
+      },
+      {
+        "name": "disc",
+        "value": "0 10px 24px -12px rgb(92 64 52 / 0.45)",
+        "purpose": "The white back-link disc."
+      },
+      {
+        "name": "pin",
+        "value": "0 6px 16px -8px rgb(92 64 52 / 0.4)",
+        "purpose": "Airport-code pill on the globe."
+      },
+      {
+        "name": "frost",
+        "value": "backdrop-filter: blur(20px) saturate(1.2)",
+        "purpose": "Card glass over the fixed sky (not on the ticket pass)."
+      },
+      {
+        "name": "focus-ring",
+        "value": "outline: 2px solid #4d8c2c; outline-offset: 3px",
+        "purpose": "Global :focus-visible; rows use a -2px offset."
+      },
+      {
+        "name": "sky",
+        "value": "linear-gradient(180deg, #dfe6ea 0%, #ece7e2 32%, #f6e4d6 68%, #f4d8da 100%)",
+        "purpose": "Fixed background layer on body::before."
       }
     ],
     "motion": [
       {
-        "name": "route-light",
-        "value": "stroke-opacity, stroke-width 200ms",
-        "purpose": "Map routes lighting and dimming when a list row is hovered or focused. UI controls change colour without transition."
+        "name": "state-colour",
+        "value": "150ms ease (Tailwind transition-colors)",
+        "purpose": "Button fills, row washes, link colour."
+      },
+      {
+        "name": "ticket-lift",
+        "value": "200ms ease-out filter",
+        "purpose": "The pass's drop-shadow deepening on hover."
+      },
+      {
+        "name": "route-highlight",
+        "value": "200ms stroke-opacity/stroke-width",
+        "purpose": "Lighting a route on the flat map from a list row."
+      },
+      {
+        "name": "globe-fade",
+        "value": "500ms opacity",
+        "purpose": "Globe fades in once tiles are ready."
       }
     ],
     "breakpoints": [
@@ -211,141 +350,168 @@
       "name": "Primary Button",
       "kind": "button",
       "refersTo": "button-primary",
-      "description": "Full-width black action with a drawn arrow; flips to airport yellow on hover.",
-      "html": "<button class=\"ds-btn-primary\">Save flight <svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\" aria-hidden=\"true\"><path d=\"M4 12h15M13 5l7 7-7 7\" stroke-linecap=\"square\"/></svg></button>",
-      "css": ".ds-btn-primary { font-family: var(--font-sans, 'Hanken Grotesk', ui-sans-serif, system-ui, sans-serif); display: flex; align-items: center; justify-content: center; gap: 12px; width: 100%; background: var(--color-ink, #0b0b0b); color: #ffffff; padding: 14px 16px; font-size: 1.125rem; font-weight: 600; border: 0; border-radius: 0; cursor: pointer; } .ds-btn-primary:hover { background: var(--color-sign, #ffcc00); color: var(--color-ink, #0b0b0b); } .ds-btn-primary:focus-visible { outline: 3px solid var(--color-sign, #ffcc00); outline-offset: 2px; box-shadow: 0 0 0 5px var(--color-ink, #0b0b0b); }"
+      "description": "Full-width form CTA: black pill, white label, drawn arrow.",
+      "html": "<button class=\"ds-btn-primary\">Save <svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" aria-hidden=\"true\"><path d=\"M4 12h15M13 6l6 6-6 6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg></button>",
+      "css": ".ds-btn-primary { font-family: var(--font-sans, Outfit, ui-sans-serif, system-ui, sans-serif); display:flex; align-items:center; justify-content:center; gap:12px; width:100%; padding:16px; border:0; border-radius:9999px; background:#1d1b19; color:#fff; font-size:1.125rem; font-weight:500; cursor:pointer; transition:background-color .15s; } .ds-btn-primary:hover { background:rgb(29 27 25 / 0.85); } .ds-btn-primary:focus-visible { outline:2px solid #4d8c2c; outline-offset:3px; }"
     },
     {
-      "name": "Add Button",
+      "name": "Add Pill",
       "kind": "button",
-      "refersTo": "button-add",
-      "description": "Yellow-outlined Add control on the black top bar.",
-      "html": "<div class=\"ds-add-wrap\"><a href=\"#\" class=\"ds-btn-add\"><svg viewBox=\"0 0 24 24\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\" aria-hidden=\"true\"><path d=\"M12 4v16M4 12h16\" stroke-linecap=\"square\"/></svg> Add flight</a></div>",
-      "css": ".ds-add-wrap { background: var(--color-ink, #0b0b0b); padding: 12px 16px; display: flex; justify-content: flex-end; } .ds-btn-add { font-family: var(--font-sans, 'Hanken Grotesk', ui-sans-serif, system-ui, sans-serif); display: inline-flex; align-items: center; gap: 8px; border: 2px solid var(--color-sign, #ffcc00); color: var(--color-sign, #ffcc00); padding: 6px 12px; font-size: .875rem; font-weight: 600; text-decoration: none; } .ds-btn-add:hover { background: var(--color-sign, #ffcc00); color: var(--color-ink, #0b0b0b); } .ds-btn-add:focus-visible { outline: 3px solid var(--color-sign, #ffcc00); outline-offset: 2px; box-shadow: 0 0 0 5px var(--color-ink, #0b0b0b); }"
+      "refersTo": "button-primary-compact",
+      "description": "Compact top-bar action with a leading plus.",
+      "html": "<a href=\"#\" class=\"ds-btn-compact\"><svg viewBox=\"0 0 24 24\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.25\" aria-hidden=\"true\"><path d=\"M12 5v14M5 12h14\" stroke-linecap=\"round\"/></svg> Add flight</a>",
+      "css": ".ds-btn-compact { font-family: var(--font-sans, Outfit, ui-sans-serif, system-ui, sans-serif); display:inline-flex; align-items:center; gap:6px; padding:10px 16px; border-radius:9999px; background:#1d1b19; color:#fff; font-size:.875rem; font-weight:500; text-decoration:none; transition:background-color .15s; } .ds-btn-compact:hover { background:rgb(29 27 25 / 0.85); } .ds-btn-compact:focus-visible { outline:2px solid #4d8c2c; outline-offset:3px; }"
     },
     {
-      "name": "Delete Control",
+      "name": "Delete Button",
       "kind": "button",
       "refersTo": "button-delete",
-      "description": "Red-outlined disclosure at the foot of the edit page, then a red confirm.",
-      "html": "<details class=\"ds-delete\" open><summary class=\"ds-delete-summary\">Delete this flight</summary><p class=\"ds-delete-warn\">The flight disappears from the map and totals. This cannot be undone.</p><button class=\"ds-delete-confirm\">Yes, delete it</button></details>",
-      "css": ".ds-delete { font-family: var(--font-sans, 'Hanken Grotesk', ui-sans-serif, system-ui, sans-serif); border-top: 2px solid var(--color-rule, #e6e6e6); padding-top: 24px; } .ds-delete-summary { width: fit-content; list-style: none; cursor: pointer; border: 2px solid var(--color-alert, #c8102e); color: var(--color-alert, #c8102e); padding: 10px 16px; font-weight: 600; } .ds-delete-summary::-webkit-details-marker { display: none; } .ds-delete-summary:hover { background: var(--color-alert, #c8102e); color: #ffffff; } .ds-delete-warn { color: var(--color-muted, #4a4a4a); margin: 16px 0 12px; } .ds-delete-confirm { font-family: var(--font-sans, 'Hanken Grotesk', ui-sans-serif, system-ui, sans-serif); background: var(--color-alert, #c8102e); color: #ffffff; border: 0; border-radius: 0; padding: 10px 16px; font-weight: 600; cursor: pointer; } .ds-delete-confirm:hover { background: var(--color-ink, #0b0b0b); } .ds-delete-summary:focus-visible, .ds-delete-confirm:focus-visible { outline: 3px solid var(--color-sign, #ffcc00); outline-offset: 2px; box-shadow: 0 0 0 5px var(--color-ink, #0b0b0b); }"
+      "description": "Outlined alert pill that only opens the confirm disclosure.",
+      "html": "<button class=\"ds-btn-delete\">Delete flight</button>",
+      "css": ".ds-btn-delete { font-family: var(--font-sans, Outfit, ui-sans-serif, system-ui, sans-serif); padding:10px 20px; border:1px solid rgb(184 50 63 / 0.4); border-radius:9999px; background:transparent; color:#b8323f; font-size:1rem; font-weight:500; cursor:pointer; transition:background-color .15s; } .ds-btn-delete:hover { background:#f8e0e2; } .ds-btn-delete:focus-visible { outline:2px solid #4d8c2c; outline-offset:3px; }"
     },
     {
-      "name": "Text Field",
+      "name": "Field",
       "kind": "input",
-      "refersTo": "input-field",
-      "description": "Heavy black-bordered square field with a semibold label above.",
-      "html": "<label class=\"ds-field\"><span class=\"ds-field-label\">Flight number <span class=\"ds-field-hint\">(optional)</span></span><input class=\"ds-field-input\" placeholder=\"FR1234\"></label>",
-      "css": ".ds-field { font-family: var(--font-sans, 'Hanken Grotesk', ui-sans-serif, system-ui, sans-serif); display: block; } .ds-field-label { display: block; font-size: .875rem; font-weight: 600; color: var(--color-ink, #0b0b0b); } .ds-field-hint { font-weight: 400; color: var(--color-muted, #4a4a4a); } .ds-field-input { font-family: var(--font-sans, 'Hanken Grotesk', ui-sans-serif, system-ui, sans-serif); display: block; width: 100%; border: 2px solid var(--color-ink, #0b0b0b); background: #ffffff; padding: 10px 12px; font-size: 1.125rem; border-radius: 0; text-transform: uppercase; caret-color: var(--color-ink, #0b0b0b); } .ds-field-input::placeholder { color: var(--color-muted, #4a4a4a); } .ds-field-input:focus-visible { outline: 3px solid var(--color-sign, #ffcc00); outline-offset: 2px; box-shadow: 0 0 0 5px var(--color-ink, #0b0b0b); }"
+      "refersTo": "field",
+      "description": "Rounded white well with a muted label above; the search field submits on Enter.",
+      "html": "<label class=\"ds-label-wrap\"><span class=\"ds-label\">Airline</span><input class=\"ds-field\" placeholder=\"Ryanair\"></label>",
+      "css": ".ds-label-wrap { display:block; font-family: var(--font-sans, Outfit, ui-sans-serif, system-ui, sans-serif); } .ds-label { display:block; margin-bottom:6px; font-size:.875rem; font-weight:500; color:#6a625c; } .ds-field { font-family: var(--font-sans, Outfit, ui-sans-serif, system-ui, sans-serif); display:block; width:100%; box-sizing:border-box; padding:.7rem .9rem; border:1px solid rgb(29 27 25 / 0.09); border-radius:16px; background:rgb(255 255 255 / 0.9); color:#1d1b19; font-size:1.0625rem; caret-color:#4d8c2c; } .ds-field::placeholder { color:#746c66; } .ds-field:hover { border-color:rgb(29 27 25 / 0.2); } .ds-field:focus-visible { border-color:#4d8c2c; outline:2px solid #4d8c2c; outline-offset:3px; }"
+    },
+    {
+      "name": "Card",
+      "kind": "card",
+      "refersTo": "card",
+      "description": "The one container: frosted white over the sky.",
+      "html": "<div class=\"ds-sky\"><div class=\"ds-card\"><dt class=\"ds-cap\">Flights</dt><dd class=\"ds-fig\">128</dd></div></div>",
+      "css": ".ds-sky { padding:24px; background:linear-gradient(180deg,#dfe6ea 0%,#ece7e2 32%,#f6e4d6 68%,#f4d8da 100%); } .ds-card { font-family: var(--font-sans, Outfit, ui-sans-serif, system-ui, sans-serif); padding:20px; border:1px solid rgb(255 255 255 / 0.75); border-radius:28px; background:rgb(255 255 255 / 0.72); backdrop-filter:blur(20px) saturate(1.2); box-shadow:0 24px 48px -28px rgb(92 64 52 / 0.28); color:#1d1b19; font-variant-numeric:tabular-nums; } .ds-cap { font-size:.875rem; color:#6a625c; } .ds-fig { margin:0; font-size:2.25rem; line-height:1.25; font-weight:600; letter-spacing:-0.025em; }"
+    },
+    {
+      "name": "Status Badges",
+      "kind": "chip",
+      "refersTo": "badge-active",
+      "description": "Active in leaf mist, cancelled in blush, countdown in solid deep leaf.",
+      "html": "<span class=\"ds-badge ds-badge-ok\">Flown</span> <span class=\"ds-badge ds-badge-no\">Cancelled</span> <span class=\"ds-badge-count\">in 3 days</span>",
+      "css": ".ds-badge { font-family: var(--font-sans, Outfit, ui-sans-serif, system-ui, sans-serif); display:inline-block; padding:2px 8px; border-radius:9999px; font-size:.75rem; font-weight:500; } .ds-badge-ok { background:#e2eed6; color:#2f6516; } .ds-badge-no { background:#f8e0e2; color:#b8323f; } .ds-badge-count { font-family: var(--font-sans, Outfit, ui-sans-serif, system-ui, sans-serif); display:inline-block; padding:4px 12px; border-radius:9999px; background:#2f6516; color:#fff; font-size:.875rem; font-weight:500; }"
     },
     {
       "name": "Top Bar",
       "kind": "nav",
-      "refersTo": "top-bar",
-      "description": "56px sign-black bar: wordmark on a white plane plate, Add on the right.",
-      "html": "<header class=\"ds-topbar\"><span class=\"ds-wordmark\"><span class=\"ds-wordmark-plate\"><svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z\"/></svg></span>Flightlog</span><a href=\"#\" class=\"ds-topbar-link\"><svg viewBox=\"0 0 24 24\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\" aria-hidden=\"true\"><path d=\"M12 4v16M4 12h16\" stroke-linecap=\"square\"/></svg> Add flight</a></header>",
-      "css": ".ds-topbar { font-family: var(--font-sans, 'Hanken Grotesk', ui-sans-serif, system-ui, sans-serif); display: flex; height: 56px; align-items: center; justify-content: space-between; gap: 16px; background: var(--color-ink, #0b0b0b); color: #ffffff; padding: 0 16px; } .ds-wordmark { display: flex; align-items: center; gap: 8px; font-size: 1.125rem; font-weight: 800; } .ds-wordmark-plate { display: flex; width: 32px; height: 32px; align-items: center; justify-content: center; background: #ffffff; color: var(--color-ink, #0b0b0b); } .ds-topbar-link { display: inline-flex; align-items: center; gap: 8px; border: 2px solid var(--color-sign, #ffcc00); color: var(--color-sign, #ffcc00); padding: 6px 12px; font-size: .875rem; font-weight: 600; text-decoration: none; } .ds-topbar-link:hover { background: var(--color-sign, #ffcc00); color: var(--color-ink, #0b0b0b); } .ds-topbar-link:focus-visible { outline: 3px solid var(--color-sign, #ffcc00); outline-offset: 2px; box-shadow: 0 0 0 5px var(--color-ink, #0b0b0b); }"
+      "refersTo": "plate",
+      "description": "Transparent bar: leaf Plate mark and wordmark left, Add pill right.",
+      "html": "<header class=\"ds-bar\"><span class=\"ds-brand\"><span class=\"ds-plate\"><svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z\"/></svg></span>Flightlog</span><a href=\"#\" class=\"ds-bar-add\"><svg viewBox=\"0 0 24 24\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.25\" aria-hidden=\"true\"><path d=\"M12 5v14M5 12h14\" stroke-linecap=\"round\"/></svg> Add flight</a></header>",
+      "css": ".ds-bar { font-family: var(--font-sans, Outfit, ui-sans-serif, system-ui, sans-serif); display:flex; align-items:center; justify-content:space-between; height:64px; padding:0 16px; background:#dfe6ea; color:#1d1b19; } .ds-brand { display:flex; align-items:center; gap:10px; font-size:1.25rem; font-weight:600; } .ds-plate { display:flex; align-items:center; justify-content:center; width:36px; height:36px; border-radius:9999px; background:#4d8c2c; color:#fff; } .ds-bar-add { display:inline-flex; align-items:center; gap:6px; padding:10px 16px; border-radius:9999px; background:#1d1b19; color:#fff; font-size:.875rem; font-weight:500; text-decoration:none; } .ds-bar-add:hover { background:rgb(29 27 25 / 0.85); }"
     },
     {
-      "name": "Sign Band",
+      "name": "Back Link",
+      "kind": "nav",
+      "refersTo": "back-link-disc",
+      "description": "White disc with a chevron and the destination's name.",
+      "html": "<a href=\"#\" class=\"ds-back\"><span class=\"ds-back-disc\"><svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" aria-hidden=\"true\" style=\"transform:rotate(180deg)\"><path d=\"M9 5l7 7-7 7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg></span>Back</a>",
+      "css": ".ds-back { font-family: var(--font-sans, Outfit, ui-sans-serif, system-ui, sans-serif); display:inline-flex; align-items:center; gap:12px; color:#1d1b19; font-weight:500; text-decoration:none; } .ds-back-disc { display:flex; align-items:center; justify-content:center; width:44px; height:44px; border-radius:9999px; background:#fff; box-shadow:0 10px 24px -12px rgb(92 64 52 / 0.45); transition:transform .15s; } .ds-back:hover .ds-back-disc { transform:translateX(-2px); } .ds-back:focus-visible { outline:2px solid #4d8c2c; outline-offset:3px; border-radius:9999px; }"
+    },
+    {
+      "name": "Ticket (notched pass)",
       "kind": "custom",
-      "refersTo": "sign-band",
-      "description": "The one live sign: next flight on a full-bleed yellow band with plates at both edges.",
-      "html": "<a href=\"#\" class=\"ds-band\"><span class=\"ds-plate\"><svg viewBox=\"0 0 24 24\" width=\"36\" height=\"36\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z\"/></svg></span><span class=\"ds-band-body\"><span class=\"ds-band-code\">BCN</span><span class=\"ds-band-line ds-band-strong\">Barcelona · Wed 4 Nov</span><span class=\"ds-band-line\">Ryanair · <strong>in 6 days</strong></span></span><span class=\"ds-plate\"><svg viewBox=\"0 0 24 24\" width=\"36\" height=\"36\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M3 10h11V4.5l7.5 7.5-7.5 7.5V14H3z\"/></svg></span></a>",
-      "css": ".ds-band { font-family: var(--font-sans, 'Hanken Grotesk', ui-sans-serif, system-ui, sans-serif); display: grid; grid-template-columns: 56px 1fr 56px; align-items: center; column-gap: 16px; background: var(--color-sign, #ffcc00); color: var(--color-ink, #0b0b0b); padding: 16px; text-decoration: none; font-variant-numeric: tabular-nums; } .ds-band:hover { background: var(--color-sign-deep, #e6b800); } .ds-band:focus-visible { outline: 3px solid var(--color-sign, #ffcc00); outline-offset: 2px; box-shadow: 0 0 0 5px var(--color-ink, #0b0b0b); } .ds-plate { display: flex; width: 56px; height: 56px; align-items: center; justify-content: center; background: var(--color-ink, #0b0b0b); color: #ffffff; } .ds-band-body { min-width: 0; } .ds-band-code { display: block; font-size: 3.5rem; line-height: 1; font-weight: 800; letter-spacing: -0.025em; } .ds-band-line { display: block; font-size: 1rem; } .ds-band-strong { margin-top: 4px; font-weight: 600; } .ds-band-line strong { font-weight: 800; }"
+      "refersTo": "card",
+      "description": "Next-flight boarding pass: two masked halves with 14px half-circle notches at the tear line, 78% white, drop-shadow that follows the notches, no blur.",
+      "html": "<div class=\"ds-sky\"><a href=\"#\" class=\"ds-ticket\"><span class=\"ds-t-top\"><span class=\"ds-t-head\"><span class=\"ds-t-air\">Ryanair · FR4920</span><span class=\"ds-t-count\">in 3 days</span></span><span class=\"ds-t-route\"><span>BLQ</span><span class=\"ds-t-line\"><span class=\"ds-t-dots\"></span><span class=\"ds-t-plate\"><svg viewBox=\"0 0 24 24\" width=\"24\" height=\"24\" fill=\"currentColor\" aria-hidden=\"true\" style=\"transform:rotate(90deg)\"><path d=\"M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z\"/></svg></span><span class=\"ds-t-dots\"></span></span><span>BCN</span></span><span class=\"ds-t-city\"><span>Bologna</span><span>Barcelona</span></span></span><span class=\"ds-t-stub\"><span class=\"ds-t-perf\"></span><span class=\"ds-t-cells\"><span><span class=\"ds-t-k\">Date</span><span class=\"ds-t-v\">Thu 3 Dec</span></span><span style=\"text-align:center\"><span class=\"ds-t-k\">Departure</span><span class=\"ds-t-v\">08:10</span></span><span style=\"text-align:right\"><span class=\"ds-t-k\">Gate</span><span class=\"ds-t-v\">B12</span></span></span></span></a></div>",
+      "css": ".ds-sky { padding:24px; background:linear-gradient(180deg,#dfe6ea 0%,#ece7e2 32%,#f6e4d6 68%,#f4d8da 100%); } .ds-ticket { font-family: var(--font-sans, Outfit, ui-sans-serif, system-ui, sans-serif); display:block; color:#1d1b19; text-decoration:none; font-variant-numeric:tabular-nums; filter:drop-shadow(0 22px 22px rgb(92 64 52 / 0.14)); transition:filter .2s ease-out; } .ds-ticket:hover { filter:drop-shadow(0 26px 26px rgb(92 64 52 / 0.22)); } .ds-t-top, .ds-t-stub { display:block; background:rgb(255 255 255 / 0.78); } .ds-t-top { padding:20px; border-radius:28px 28px 0 0; mask: radial-gradient(circle 14px at 0 100%, #0000 98%, #000) left / 51% 100% no-repeat, radial-gradient(circle 14px at 100% 100%, #0000 98%, #000) right / 51% 100% no-repeat; } .ds-t-stub { padding:0 20px 20px; border-radius:0 0 28px 28px; mask: radial-gradient(circle 14px at 0 0, #0000 98%, #000) left / 51% 100% no-repeat, radial-gradient(circle 14px at 100% 0, #0000 98%, #000) right / 51% 100% no-repeat; } .ds-t-head { display:flex; justify-content:space-between; align-items:center; gap:16px; } .ds-t-air { color:#6a625c; } .ds-t-count { padding:4px 12px; border-radius:9999px; background:#2f6516; color:#fff; font-size:.875rem; font-weight:500; } .ds-t-route { display:flex; align-items:center; gap:.3em; margin-top:16px; font-size:3rem; line-height:1; font-weight:600; letter-spacing:-0.025em; } .ds-t-line { display:flex; flex:1; align-items:center; gap:.2em; } .ds-t-dots { flex:1; min-width:12px; border-top:2px dotted rgb(77 140 44 / 0.45); } .ds-t-plate { display:flex; align-items:center; justify-content:center; width:44px; height:44px; border-radius:9999px; background:#4d8c2c; color:#fff; } .ds-t-city { display:flex; justify-content:space-between; margin-top:8px; color:#6a625c; } .ds-t-perf { display:block; margin:0 8px; border-top:2px dashed rgb(29 27 25 / 0.09); } .ds-t-cells { display:flex; justify-content:space-between; gap:16px; padding-top:16px; white-space:nowrap; } .ds-t-k { display:block; font-size:.875rem; color:#6a625c; } .ds-t-v { display:block; font-size:1.125rem; font-weight:600; }"
     },
     {
-      "name": "Flight List Row",
+      "name": "Filter Chips",
+      "kind": "chip",
+      "refersTo": "filter-chip",
+      "description": "One wrapping set of pill links per filter, every option visible; the current value is an ink pill, the rest white with a hairline edge.",
+      "html": "<div class=\"ds-chips-wrap\" role=\"group\" aria-label=\"Year\"><span class=\"ds-chips-label\">Year</span><div class=\"ds-chips\"><a href=\"#\" class=\"ds-chip\">All years</a><a href=\"#\" class=\"ds-chip ds-chip-on\" aria-current=\"true\">2026</a><a href=\"#\" class=\"ds-chip\">2025</a><a href=\"#\" class=\"ds-chip\">2024</a><a href=\"#\" class=\"ds-chip\">2023</a></div></div>",
+      "css": ".ds-chips-wrap { font-family: var(--font-sans, Outfit, ui-sans-serif, system-ui, sans-serif); color:#1d1b19; } .ds-chips-label { display:block; margin-bottom:6px; font-size:.875rem; font-weight:500; color:#6a625c; } .ds-chips { display:flex; flex-wrap:wrap; gap:8px; } .ds-chip { padding:8px 16px; border:1px solid rgb(29 27 25 / 0.09); border-radius:9999px; background:rgb(255 255 255 / 0.8); color:#1d1b19; font-size:.875rem; font-weight:500; text-decoration:none; transition:background-color .15s, border-color .15s; } .ds-chip:hover { border-color:rgb(29 27 25 / 0.25); background:#fff; } .ds-chip-on, .ds-chip-on:hover { border-color:transparent; background:#1d1b19; color:#fff; } .ds-chip:focus-visible { outline:2px solid #4d8c2c; outline-offset:3px; }"
+    },
+    {
+      "name": "Row Route Line",
       "kind": "custom",
       "refersTo": "list-row",
-      "description": "Fixed-column row under a black section sign; turns yellow on hover or focus.",
-      "html": "<div class=\"ds-list\"><h2 class=\"ds-section\">2026</h2><a href=\"#\" class=\"ds-row\"><span class=\"ds-row-date\">15 Sep</span><span class=\"ds-row-route\"><span class=\"ds-row-codes\">BCN<svg viewBox=\"0 0 24 24\" style=\"width:.8em;height:.8em;margin:0 .25em;vertical-align:-.05em\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\" aria-hidden=\"true\"><path d=\"M4 12h15M13 5l7 7-7 7\" stroke-linecap=\"square\"/></svg>AHO</span><span class=\"ds-row-cities\">Barcelona<svg viewBox=\"0 0 24 24\" style=\"width:.8em;height:.8em;margin:0 .25em;vertical-align:-.05em\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\" aria-hidden=\"true\"><path d=\"M4 12h15M13 5l7 7-7 7\" stroke-linecap=\"square\"/></svg>Alghero</span></span><span class=\"ds-row-airline\">Ryanair</span></a><a href=\"#\" class=\"ds-row\"><span class=\"ds-row-date\">15 Jul</span><span class=\"ds-row-route\"><span class=\"ds-row-codes\">BLQ<svg viewBox=\"0 0 24 24\" style=\"width:.8em;height:.8em;margin:0 .25em;vertical-align:-.05em\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\" aria-hidden=\"true\"><path d=\"M4 12h15M13 5l7 7-7 7\" stroke-linecap=\"square\"/></svg>BCN</span><span class=\"ds-row-cities\">Bologna<svg viewBox=\"0 0 24 24\" style=\"width:.8em;height:.8em;margin:0 .25em;vertical-align:-.05em\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\" aria-hidden=\"true\"><path d=\"M4 12h15M13 5l7 7-7 7\" stroke-linecap=\"square\"/></svg>Barcelona</span></span><span class=\"ds-row-airline\">Ryanair</span></a></div>",
-      "css": ".ds-list { font-family: var(--font-sans, 'Hanken Grotesk', ui-sans-serif, system-ui, sans-serif); color: var(--color-ink, #0b0b0b); background: #ffffff; font-variant-numeric: tabular-nums; } .ds-section { margin: 0; background: var(--color-ink, #0b0b0b); color: #ffffff; padding: 8px 16px; font-size: 1rem; font-weight: 800; } .ds-row { display: grid; grid-template-columns: 4.5rem 1fr auto; align-items: center; column-gap: 16px; border-bottom: 1px solid var(--color-rule, #e6e6e6); padding: 12px 16px; color: inherit; text-decoration: none; } .ds-row:hover, .ds-row:focus-visible { background: var(--color-sign, #ffcc00); } .ds-row:focus-visible { outline: 3px solid var(--color-sign, #ffcc00); outline-offset: 2px; box-shadow: 0 0 0 5px var(--color-ink, #0b0b0b); } .ds-row-date, .ds-row-cities { font-size: .875rem; color: var(--color-muted, #4a4a4a); } .ds-row-route { min-width: 0; } .ds-row-codes { display: block; font-weight: 800; } .ds-row-cities { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .ds-row-airline { font-size: .875rem; text-align: right; }"
-    },
-    {
-      "name": "Figure Directory",
-      "kind": "card",
-      "refersTo": "section-sign",
-      "description": "Totals set like gate numbers in a ruled two-column grid on sign black.",
-      "html": "<dl class=\"ds-figs\"><div class=\"ds-fig\"><dt>flights</dt><dd>48</dd></div><div class=\"ds-fig\"><dt>km</dt><dd>60,868</dd></div><div class=\"ds-fig\"><dt>hours</dt><dd>76</dd></div><div class=\"ds-fig\"><dt>airports</dt><dd>20</dd></div></dl>",
-      "css": ".ds-figs { font-family: var(--font-sans, 'Hanken Grotesk', ui-sans-serif, system-ui, sans-serif); display: grid; grid-template-columns: 1fr 1fr; margin: 0; background: var(--color-ink, #0b0b0b); color: #ffffff; font-variant-numeric: tabular-nums; } .ds-fig { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 12px; border-top: 1px solid var(--color-panel-line, #333333); padding: 10px 16px; } .ds-fig:nth-child(odd) { border-right: 1px solid var(--color-panel-line, #333333); } .ds-fig dt { order: 2; font-size: 1.125rem; font-weight: 600; color: var(--color-muted-dark, #b5b5b5); } .ds-fig dd { order: 1; margin: 0; font-size: 3rem; line-height: 1; font-weight: 800; letter-spacing: -0.025em; }"
+      "description": "The route inside a list row: dotted leaf line with a 20px Plate; a cancelled leg dims to muted dots and a grey Plate.",
+      "html": "<div class=\"ds-rows\"><span class=\"ds-rr\"><span>BLQ</span><span class=\"ds-rr-line\"><span class=\"ds-rr-dots\"></span><span class=\"ds-rr-plate\"><svg viewBox=\"0 0 24 24\" width=\"11\" height=\"11\" fill=\"currentColor\" aria-hidden=\"true\" style=\"transform:rotate(90deg)\"><path d=\"M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z\"/></svg></span><span class=\"ds-rr-dots\"></span></span><span>BCN</span></span><span class=\"ds-rr ds-rr-dim\"><span>FCO</span><span class=\"ds-rr-line\"><span class=\"ds-rr-dots\"></span><span class=\"ds-rr-plate\"><svg viewBox=\"0 0 24 24\" width=\"11\" height=\"11\" fill=\"currentColor\" aria-hidden=\"true\" style=\"transform:rotate(90deg)\"><path d=\"M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z\"/></svg></span><span class=\"ds-rr-dots\"></span></span><span>LHR</span></span></div>",
+      "css": ".ds-rows { font-family: var(--font-sans, Outfit, ui-sans-serif, system-ui, sans-serif); display:flex; flex-direction:column; gap:14px; max-width:16rem; color:#1d1b19; } .ds-rr { display:flex; align-items:center; gap:.3em; font-size:1.125rem; font-weight:600; } .ds-rr-line { display:flex; flex:1; align-items:center; gap:.2em; } .ds-rr-dots { flex:1; min-width:12px; border-top:2px dotted rgb(77 140 44 / 0.45); } .ds-rr-plate { display:flex; align-items:center; justify-content:center; width:20px; height:20px; border-radius:9999px; background:#4d8c2c; color:#fff; } .ds-rr-dim { color:#6a625c; } .ds-rr-dim .ds-rr-dots { border-top-color:rgb(106 98 92 / 0.35); } .ds-rr-dim .ds-rr-plate { background:rgb(106 98 92 / 0.45); }"
     }
   ],
   "narrative": {
-    "northStar": "The Overhead Sign",
-    "overview": "Flightlog is set the way an international airport sets its wayfinding: flat black sign panels hung over a white reading ground, with one colour, airport yellow, reserved for the thing you are walking toward. The next flight is a single yellow overhead band; the history below it reads like a concourse of black section signs with ruled rows beneath. Nothing floats, nothing is rounded, nothing glows. Hierarchy comes from scale and contrast alone: IATA codes and figures set at monumental size in a heavy humanist grotesk, everything else in calm sentence case.\n\nThe world is warm rather than technical. Hanken Grotesk is a humanist sans, not a monospace or a condensed departures-board face; pictograms are solid white shapes on black inset plates, the way real terminal signage draws them. The map is a sign-black field where routes are drawn in yellow and airports are white points, and it shares the yellow with the list: hovering or focusing a row lights that row's route and dims the rest.\n\nDensity is that of a sign, not a dashboard: few elements, very large, with a fixed 16px gutter. On a phone everything stacks; on a wide screen the map and figure directory hold a sticky left column while the list runs beside them.",
+    "northStar": "Boarding Passes on a Daylight Sky",
+    "overview": "Every surface is a soft paper ticket laid on a warm sky that never moves. The sky is a fixed gradient from cool grey-blue at the top through peach to a faint rose at the foot; over it float translucent white cards, frosted so the sky tints them, with a hairline white edge and a long, warm shadow that lifts them a few millimetres off the ground. The next flight is one boarding pass, perforated and notched at the tear line, its route drawn as a dotted line with a green plane disc flying toward the destination; every list row draws its route the same way, small. The history is a stack of quieter cards, one per year.\n\nThe palette is warm near-black ink, warm grey secondary text, and a single leaf green that marks everything that belongs to flying: the mark, the routes on the globe, the countdown, active status, focus. The globe is pale (white land, misted blue ocean), so the green routes are the brightest thing on it. Type is one geometric sans, Outfit, at medium and semibold; the airport codes carry the weight and the rest stays calm.\n\nDensity is relaxed on a phone and comfortable on a desktop: cards stack with generous gaps, rows are tall enough to tap, and figures sit in one shared card rather than a ring of tiles. Nothing is square, nothing is heavy, nothing is dark.",
     "keyCharacteristics": [
-      "One yellow, reserved for wayfinding: the next-flight band, the primary hover state, the lit route.",
-      "Flat black sign panels and a white reading ground; the scheme never inverts.",
-      "Hard square edges everywhere; no radius, no drop shadows.",
-      "Monumental heavy codes and figures in tabular numerals; sentence case for all prose.",
-      "Solid white pictograms on black inset plates; arrows locked to the edge they point past."
+      "Fixed sky gradient ground; content lives in frosted white cards, the next flight in one notched pass.",
+      "One accent, leaf green, for the plane, the routes, and status.",
+      "Outfit at 500/600 only, tabular figures throughout.",
+      "Three radii: 28px cards, 16px fields, full pills and discs for everything small and interactive.",
+      "Long soft warm shadows (box-shadow on cards, drop-shadow on the notched pass); no hard edges, no offsets.",
+      "Light only, bilingual (English and Italian) from the same layouts."
     ],
     "rules": [
       {
-        "name": "The One Live Sign Rule",
-        "body": "Yellow marks wayfinding and nothing else: where you go next, what you are pointing at, the route that is lit. It never decorates, never fills a static card, never becomes a brand wash across a page.",
+        "name": "The One Leaf Rule",
+        "body": "Leaf green is the only accent and it always means flight: the plane, a route, a live status, focus. No second hue joins it, and green is never used as decoration or a background wash.",
         "section": "colors"
       },
       {
-        "name": "The Signs Don't Invert Rule",
-        "body": "The colour scheme is light only (`color-scheme: light`). Black lives on sign panels, white is the reading ground; there is no dark mode.",
+        "name": "The Red Means Stop Rule",
+        "body": "Alert red appears only for cancelled flights, failed saves and deletion. It is never a highlight.",
         "section": "colors"
       },
       {
-        "name": "The Red Means Loss Rule",
-        "body": "Signal red appears only where data is lost or an action failed.",
+        "name": "The Daylight Rule",
+        "body": "One light scheme (`color-scheme: light`). The sky never turns to night; there is no dark mode.",
         "section": "colors"
       },
       {
-        "name": "The Tabular Rule",
-        "body": "Numerals are tabular everywhere (`font-variant-numeric: tabular-nums` on body), so figures, dates and flight numbers align in their columns.",
+        "name": "The Never Heavy Rule",
+        "body": "Weights are 400, 500 and 600. Nothing is bold beyond semibold, and nothing is uppercase except IATA codes, flight numbers and booking codes typed into fields.",
         "section": "typography"
       },
       {
-        "name": "The Sentence Case Rule",
-        "body": "Everything is set in sentence case. Uppercase is reserved for data that is uppercase by nature: IATA codes, flight numbers, booking codes, and the inputs that hold them.",
-        "section": "typography"
-      },
-      {
-        "name": "The Drawn Arrow Rule",
-        "body": "Route arrows are a drawn SVG pictogram sized to the text (0.8em), never a typed arrow character; screen readers hear the localised \"to\" instead.",
+        "name": "The Tabular Figures Rule",
+        "body": "`font-variant-numeric: tabular-nums` is set on the body; dates, times and counts always align.",
         "section": "typography"
       },
       {
         "name": "The Fixed Columns Rule",
-        "body": "List rows are a fixed grid (date, route, airline; plus flight number and booking code from 640px). Columns never reflow or wrap; on narrow screens they drop by priority.",
+        "body": "List rows are a fixed grid: date (4.5-5rem), route, airline; plus flight number and booking code from 640px. Columns never reflow or wrap; on narrow screens they drop by priority.",
         "section": "layout"
       },
       {
-        "name": "The Locked Arrow Rule",
-        "body": "On a band, the direction arrow sits on its own plate at the far edge it points past, mirroring the pictogram plate at the opposite edge.",
-        "section": "layout"
-      },
-      {
-        "name": "The Flat Sign Rule",
-        "body": "Panels are flat signs with hard edges. State is shown by colour change (row to yellow, button to yellow, band to pressed yellow), never by lift or shadow.",
+        "name": "The Warm Shadow Rule",
+        "body": "Shadows are brown-tinted (rgb 92 64 52), long and soft: negatively spread on cards, a drop-shadow on the notched pass. Never grey, never black, never a hard offset.",
         "section": "elevation"
+      },
+      {
+        "name": "The Sky Stays Put Rule",
+        "body": "The sky gradient is a fixed layer behind the page (`body::before`, since iOS ignores `background-attachment: fixed`). Content scrolls over it; no surface paints an opaque full-width band over the sky.",
+        "section": "elevation"
+      },
+      {
+        "name": "The Three Radii Rule",
+        "body": "28px, 16px, or fully round. No square corners and no in-between radii.",
+        "section": "shapes"
       }
     ],
     "dos": [
-      "Do reserve airport yellow for the next flight, the primary hover state, and the lit route.",
-      "Do set IATA codes and totals at monumental extra-bold size with tight tracking and tabular numerals.",
-      "Do put pictograms on black inset plates, drawn as solid white SVG shapes.",
-      "Do lock a direction arrow to the edge of the band it points past.",
-      "Do keep list columns fixed and drop them by priority on narrow screens.",
-      "Do keep Delete alone at the foot of the edit page, outlined in red, behind a disclosure and a second confirm.",
-      "Do use the 16px gutter on every bar, band, row and section sign."
+      "Do put every piece of content in a frosted card (28px, 72% white, warm card-lift shadow) over the fixed sky; only the next-flight pass is the notched, unblurred 78% ticket.",
+      "Do keep leaf green for the plane, routes, live status and focus; use deep leaf whenever green carries text.",
+      "Do draw routes: the dotted line with the Plate for headings, tickets and list rows (dim for a cancelled leg); the drawn arrow pictogram in muted grey for city pairs.",
+      "Do make primary actions black pills with white text, and put any arrow or plus as a drawn 24-unit SVG pictogram.",
+      "Do keep list columns fixed and drop the lowest-priority column on narrow screens instead of reflowing.",
+      "Do make filters rows of pill-link chips that keep every filter in the URL; the current value is the ink pill.",
+      "Do keep delete alone and far from Save: an outlined pill that opens a disclosure, then a solid red confirm.",
+      "Do size every layout for both English and Italian strings; all copy comes from the i18n dictionaries."
     ],
     "donts": [
-      "Don't round corners on panels, buttons, inputs or plates.",
-      "Don't add drop shadows or lift on hover; change colour instead.",
-      "Don't use yellow as decoration, a static fill, or a brand wash.",
-      "Don't add a dark mode or invert the scheme; signs don't invert at night.",
-      "Don't show the whole globe ringed by separate stat tiles; the map is framed to the flown world and figures sit in one ruled directory.",
-      "Don't set prose in uppercase or use a condensed or monospace departures-board face.",
-      "Don't type arrow characters into routes; use the drawn arrow pictogram."
+      "Don't add a dark mode or darken the sky; the app is daylight only.",
+      "Don't use square corners or any radius other than 28px, 16px or full round.",
+      "Don't use grey or black shadows, or hard offset shadows; shadows are long, soft and warm.",
+      "Don't introduce a second accent hue, or use green or red as decoration.",
+      "Don't set anything heavier than 600 or set prose in uppercase.",
+      "Don't ring the globe with separate stat tiles; the figures share one card.",
+      "Don't type arrow characters into routes; use the drawn pictogram.",
+      "Don't strike through a cancelled flight; dim its route line and let the blush badge say it."
     ]
   }
 }
