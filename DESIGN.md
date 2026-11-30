@@ -235,11 +235,11 @@ Card padding is 20px on the phone and 24-28px wider; list rows are 14px by 20px.
 
 ## Elevation & Depth
 
-Depth is atmospheric: the sky is the ground, cards are frosted glass above it. Cards blur what is behind them (`backdrop-filter: blur(20px) saturate(1.2)`) and cast one long, warm, tightly-spread shadow that reads as lift rather than a drop.
+Depth is atmospheric: the sky is the ground, cards are frosted glass above it. Cards blur what is behind them (`backdrop-filter: blur(20px) saturate(1.2)`) and cast one long, warm, tightly-spread shadow that reads as lift rather than a drop. The one exception is the next-flight pass: 78% white, no blur, and a `drop-shadow` that follows its notches.
 
 ### Shadow Vocabulary
 - **Card lift** (`box-shadow: 0 24px 48px -28px rgb(92 64 52 / 0.28)`): every card.
-- **Card lift, hovered** (`box-shadow: 0 28px 56px -28px rgb(92 64 52 / 0.4)`): a card that is itself a link (the next-flight ticket) on hover.
+- **Ticket pass** (`filter: drop-shadow(0 22px 22px rgb(92 64 52 / 0.14))`, hovered `drop-shadow(0 26px 26px rgb(92 64 52 / 0.22))`): the notched next-flight pass, so the shadow follows the notches.
 - **Disc** (`box-shadow: 0 10px 24px -12px rgb(92 64 52 / 0.45)`): the white back-link disc.
 - **Pin** (`box-shadow: 0 6px 16px -8px rgb(92 64 52 / 0.4)`): the airport-code pill on the globe.
 
@@ -290,15 +290,15 @@ Calm, black, round.
 The next departure, shown only in the week before it. Airline and flight number in muted text with the countdown badge opposite; the route at display size as `BLQ ····(plane)···· BCN`, the Plate at 44-52px with the plane turned toward the destination; city names under each code; then a dashed perforation with a half-circle notch at each edge and a stub of caption/value cells (date, departure, gate) laid out left, centre, right. The pass is two halves (route and stub) masked at the tear line; its shadow is a `drop-shadow` on the whole pass so it follows the notches, and it carries no backdrop blur.
 
 ### Globe and the lit route (signature)
-A pale globe in a card: chalk land, misted blue ocean, white airport dots outlined in ink, routes as leaf great-circle arcs. Hovering or focusing a list row lights its route (full leaf, thicker) and dims the others; on a flight page that flight's route is lit and the rest go muted grey. Airport codes appear in small white pills with the pin shadow.
+A pale globe in a card: chalk land, misted blue ocean, white airport dots outlined in ink, routes as leaf great-circle arcs. Hovering or focusing a list row lights its route (full leaf, thicker) and dims the others; on a flight page that flight's route is lit and the rest fade to pale leaf. Airport codes appear in small white pills with the pin shadow.
 
 ### Filters disclosure
-A card at the top of the list column holding a pill summary (chevron that turns 90 degrees when open, white wash on hover). Inside: a search field (submits on Enter, keeps the other filters as hidden inputs), then one row of pill chips each for When, Year and Airline. Each chip is a plain link that sets its value in the URL and keeps the others; the current value is an ink pill with white text, the rest are white pills with a hairline edge. Rows scroll sideways instead of wrapping. Closed by default; open while a filter is active.
+A card at the top of the list column holding a pill summary (chevron that turns 90 degrees when open, white wash on hover). Inside: a search field (submits on Enter, keeps the other filters as hidden inputs), then one row of pill chips each for When, Year and Airline. Each chip is a plain link that sets its value in the URL and keeps the others; the current value is an ink pill with white text, the rest are white pills with a hairline edge. Rows wrap so every option stays visible. Closed by default; open while a filter is active.
 
 ## Do's and Don'ts
 
 ### Do:
-- **Do** put every piece of content in a frosted card (28px, 72% white, warm card-lift shadow) over the fixed sky.
+- **Do** put every piece of content in a frosted card (28px, 72% white, warm card-lift shadow) over the fixed sky; only the next-flight pass is the notched, unblurred variant.
 - **Do** keep leaf green for the plane, routes, live status and focus; use deep leaf whenever green carries text.
 - **Do** draw routes: the dotted line with the Plate for headings, tickets and list rows; the drawn arrow pictogram in muted grey for city pairs.
 - **Do** make primary actions black pills with white text, and put any arrow or plus as a drawn 24-unit SVG pictogram.
