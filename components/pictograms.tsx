@@ -34,8 +34,12 @@ export function Plus({ className }: Props) {
 }
 
 // The mark: a white plane in a leaf-green circle.
-export function Plate({ children, className = "size-14" }: Readonly<{ children: React.ReactNode; className?: string }>) {
-  return <span className={`flex shrink-0 items-center justify-center rounded-full bg-leaf text-white ${className}`}>{children}</span>;
+export function Plate({
+  children,
+  className = "size-14",
+  tone = "bg-leaf",
+}: Readonly<{ children: React.ReactNode; className?: string; tone?: string }>) {
+  return <span className={`flex shrink-0 items-center justify-center rounded-full text-white ${tone} ${className}`}>{children}</span>;
 }
 
 // "BLQ → BCN" with the drawn arrow, read aloud as "BLQ to BCN".
@@ -50,20 +54,21 @@ export function Route({ from, to, sep }: Readonly<{ from: string; to: string; se
   );
 }
 
-// The ticket's route: "BLQ ····(plane)···· BCN", the plane flying toward the destination.
+// A route: "BLQ ····(plane)···· BCN", the plane flying toward the destination; dim for a cancelled leg.
 export function RouteLine({
   from,
   to,
   sep,
   plate = "size-10",
-}: Readonly<{ from: string; to: string; sep: string; plate?: string }>) {
-  const dots = <span className="h-0 min-w-3 flex-1 border-t-2 border-dotted border-leaf/45" />;
+  dim = false,
+}: Readonly<{ from: string; to: string; sep: string; plate?: string; dim?: boolean }>) {
+  const dots = <span className={`h-0 min-w-3 flex-1 border-t-2 border-dotted ${dim ? "border-muted/35" : "border-leaf/45"}`} />;
   return (
-    <span className="flex items-center gap-3">
+    <span className="flex items-center gap-[0.3em]">
       <span>{from}</span>
-      <span aria-hidden className="flex flex-1 items-center gap-2">
+      <span aria-hidden className="flex flex-1 items-center gap-[0.2em]">
         {dots}
-        <Plate className={plate}>
+        <Plate className={plate} tone={dim ? "bg-muted/45" : "bg-leaf"}>
           <Plane className="size-[55%] rotate-90" />
         </Plate>
         {dots}

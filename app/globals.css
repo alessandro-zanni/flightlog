@@ -107,3 +107,28 @@ input::placeholder {
   border-radius: 999px;
   background-color: transparent;
 }
+
+/* The next-flight pass: two halves notched at the tear line, a 14px bite at each end. The shadow is a
+   drop-shadow on the whole pass so it follows the notches; no backdrop blur here (a filtered parent would
+   cut it off, and over a smooth sky it shows nothing anyway). */
+.ticket {
+  filter: drop-shadow(0 22px 22px rgb(92 64 52 / 0.14));
+  transition: filter 200ms ease-out;
+}
+.ticket:hover {
+  filter: drop-shadow(0 26px 26px rgb(92 64 52 / 0.22));
+}
+.ticket-top,
+.ticket-stub {
+  background: rgb(255 255 255 / 0.78);
+}
+.ticket-top {
+  mask:
+    radial-gradient(circle 14px at 0 100%, #0000 98%, #000) left / 51% 100% no-repeat,
+    radial-gradient(circle 14px at 100% 100%, #0000 98%, #000) right / 51% 100% no-repeat;
+}
+.ticket-stub {
+  mask:
+    radial-gradient(circle 14px at 0 0, #0000 98%, #000) left / 51% 100% no-repeat,
+    radial-gradient(circle 14px at 100% 0, #0000 98%, #000) right / 51% 100% no-repeat;
+}

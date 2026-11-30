@@ -82,8 +82,8 @@ export default async function Home({ searchParams }: Readonly<PageProps<"/">>) {
           {(upcomingRow || !active(f)) && <span className="block">{badge(f)}</span>}
         </span>
         <span className="min-w-0">
-          <span className={`block text-lg font-semibold ${active(f) ? "" : "text-muted line-through"}`}>
-            <Route from={f.from} to={f.to} sep={t.routeTo} />
+          <span className={`block max-w-64 text-lg font-semibold ${active(f) ? "" : "text-muted"}`}>
+            <RouteLine from={f.from} to={f.to} sep={t.routeTo} plate="size-5" dim={!active(f)} />
           </span>
           <span className="block truncate text-sm text-muted">
             <Route from={city(f.from)} to={city(f.to)} sep={t.routeTo} />
@@ -101,6 +101,32 @@ export default async function Home({ searchParams }: Readonly<PageProps<"/">>) {
       <h2 className={`px-5 pt-4 pb-1 text-xl font-semibold ${tone}`}>{title}</h2>
       <ul className="divide-y divide-line">{list.map((f) => row(f, upcomingRow))}</ul>
     </section>
+  );
+
+  // A row of pill links for one filter, the current value filled in ink; the other filters are kept.
+  const chips = (key: "year" | "airline" | "when", title: string, options: [string, string][]) => (
+    <div role="group" aria-label={title}>
+      <span className={label}>{title}</span>
+      <div className="-mx-3 flex gap-2 overflow-x-auto px-3 pb-1 [scrollbar-width:none]">
+        {options.map(([value, text]) => {
+          const params = new URLSearchParams(Object.entries({ ...filter, [key]: value }).filter(([, v]) => v));
+          const on = filter[key] === value;
+          return (
+            <Link
+              key={value || "all"}
+              href={params.size ? `/?${params}` : "/"}
+              scroll={false}
+              aria-current={on ? "true" : undefined}
+              className={`shrink-0 rounded-full px-4 py-2 text-sm font-medium transition-colors ${
+                on ? "bg-ink text-white" : "border border-line bg-white/80 hover:border-ink/25 hover:bg-white"
+              }`}
+            >
+              {text}
+            </Link>
+          );
+        })}
+      </div>
+    </div>
   );
 
   // Ticket cells: whatever is known about the next departure.
@@ -130,28 +156,34 @@ export default async function Home({ searchParams }: Readonly<PageProps<"/">>) {
       </header>
 
       {next && ticket && (
-        <Link href={`/flights/${next.id}`} className="card block p-5 transition-shadow hover:shadow-[0_28px_56px_-28px_rgb(92_64_52/0.4)] sm:p-7">
-          <span className="flex items-center justify-between gap-4">
-            <span className="truncate text-muted">{[next.airline, next.flight].filter(Boolean).join(" · ")}</span>
-            <span className="shrink-0 rounded-full bg-leaf-deep px-3 py-1 text-sm font-medium text-white">
-              {inDays(daysBetween(now, next.date))}
+        // Two halves of one pass, notched at the tear line; the shadow follows the notches.
+        <Link href={`/flights/${next.id}`} className="ticket block">
+          <span className="ticket-top block rounded-t-[28px] px-5 pt-5 pb-5 sm:px-7 sm:pt-7">
+            <span className="flex items-center justify-between gap-4">
+              <span className="truncate text-muted">{[next.airline, next.flight].filter(Boolean).join(" · ")}</span>
+              <span className="shrink-0 rounded-full bg-leaf-deep px-3 py-1 text-sm font-medium text-white">
+                {inDays(daysBetween(now, next.date))}
+              </span>
+            </span>
+            <span className="mt-4 block text-5xl leading-none font-semibold tracking-tight sm:text-6xl lg:text-7xl">
+              <RouteLine from={next.from} to={next.to} sep={t.routeTo} plate="size-11 sm:size-13" />
+            </span>
+            <span className="mt-2 flex justify-between gap-4 text-muted">
+              <span className="truncate">{city(next.from)}</span>
+              <span className="truncate text-right">{city(next.to)}</span>
             </span>
           </span>
-          <span className="mt-4 block text-5xl leading-none font-semibold tracking-tight sm:text-6xl lg:text-7xl">
-            <RouteLine from={next.from} to={next.to} sep={t.routeTo} plate="size-11 sm:size-13" />
-          </span>
-          <span className="mt-2 flex justify-between gap-4 text-muted">
-            <span className="truncate">{city(next.from)}</span>
-            <span className="truncate text-right">{city(next.to)}</span>
-          </span>
-          {/* Perforation: the stub below the tear line carries the boarding details. */}
-          <span className="mt-5 flex justify-between gap-4 border-t-2 border-dashed border-line pt-4 whitespace-nowrap">
-            {ticket.map(([k, v], i) => (
-              <span key={k} className={i === ticket.length - 1 && i > 0 ? "text-right" : i === 1 ? "text-center" : ""}>
-                <span className="block text-sm text-muted">{k}</span>
-                <span className="block text-lg font-semibold">{v}</span>
-              </span>
-            ))}
+          {/* The stub below the tear line carries the boarding details. */}
+          <span className="ticket-stub block rounded-b-[28px] px-5 pb-5 sm:px-7 sm:pb-7">
+            <span aria-hidden className="mx-2 block border-t-2 border-dashed border-line" />
+            <span className="flex justify-between gap-4 pt-4 whitespace-nowrap">
+              {ticket.map(([k, v], i) => (
+                <span key={k} className={i === ticket.length - 1 && i > 0 ? "text-right" : i === 1 ? "text-center" : ""}>
+                  <span className="block text-sm text-muted">{k}</span>
+                  <span className="block text-lg font-semibold">{v}</span>
+                </span>
+              ))}
+            </span>
           </span>
         </Link>
       )}
@@ -176,48 +208,29 @@ export default async function Home({ searchParams }: Readonly<PageProps<"/">>) {
             </dl>
           </section>
 
-          <div className="flex flex-col gap-4 sm:gap-5">
+          <div className="flex min-w-0 flex-col gap-4 sm:gap-5">
             {/* Closed by default so the list starts high on a phone; open while a filter is active. */}
-            <details open={filtered} className="group card px-2 py-1.5 open:pb-4">
+            <details open={filtered} className="group card min-w-0 px-2 py-1.5 open:pb-4">
               <summary className="flex w-fit cursor-pointer list-none items-center gap-2 rounded-full px-3 py-2 font-medium hover:bg-white/80 [&::-webkit-details-marker]:hidden">
                 <Chevron className="size-4 motion-safe:transition-transform group-open:rotate-90" />
                 {t.filters}
               </summary>
-              {/* A plain GET form: the filters live in the URL, so a filtered view can be shared and Back undoes it. */}
-              <form className="mt-2 grid grid-cols-2 items-end gap-x-3 gap-y-4 px-3 lg:grid-cols-[minmax(0,2fr)_repeat(3,minmax(0,1fr))_auto]">
-                <label className="col-span-2 lg:col-span-1">
-                  <span className={label}>{t.search}</span>
-                  <input className="field" type="search" name="q" defaultValue={filter.q} placeholder={t.searchHint} />
-                </label>
-                <label>
-                  <span className={label}>{t.year}</span>
-                  <select className="field" name="year" defaultValue={filter.year}>
-                    <option value="">{t.allYears}</option>
-                    {yearOptions.map((y) => <option key={y}>{y}</option>)}
-                  </select>
-                </label>
-                <label>
-                  <span className={label}>{t.airline}</span>
-                  <select className="field" name="airline" defaultValue={filter.airline}>
-                    <option value="">{t.allAirlines}</option>
-                    {airlineOptions.map((a) => <option key={a}>{a}</option>)}
-                  </select>
-                </label>
-                <label className="col-span-2 lg:col-span-1">
-                  <span className={label}>{t.when}</span>
-                  <select className="field" name="when" defaultValue={filter.when}>
-                    <option value="">{t.anyTime}</option>
-                    <option value="upcoming">{t.upcoming}</option>
-                    <option value="past">{t.past}</option>
-                  </select>
-                </label>
-                <span className="flex items-center gap-4">
-                  <button type="submit" className="rounded-full bg-ink px-6 py-3 font-medium text-white transition-colors hover:bg-ink/85">
-                    {t.filter}
-                  </button>
-                  {filtered && <Link href="/" className="text-sm font-medium text-muted underline underline-offset-4 hover:text-ink">{t.clear}</Link>}
-                </span>
-              </form>
+              {/* Filters live in the URL: each chip is a plain link, so a filtered view can be shared and Back undoes it. */}
+              <div className="mt-1 flex flex-col gap-4 px-3">
+                <form>
+                  <label>
+                    <span className={label}>{t.search}</span>
+                    <input className="field" type="search" name="q" enterKeyHint="search" defaultValue={filter.q} placeholder={t.searchHint} />
+                  </label>
+                  {(["year", "airline", "when"] as const).map((k) => filter[k] && <input key={k} type="hidden" name={k} value={filter[k]} />)}
+                </form>
+                {chips("when", t.when, [["", t.anyTime], ["upcoming", t.upcoming], ["past", t.past]])}
+                {chips("year", t.year, [["", t.allYears], ...yearOptions.map((y): [string, string] => [y, y])])}
+                {chips("airline", t.airline, [["", t.allAirlines], ...airlineOptions.map((a): [string, string] => [a, a])])}
+                {filtered && (
+                  <Link href="/" className="w-fit text-sm font-medium text-muted underline underline-offset-4 hover:text-ink">{t.clear}</Link>
+                )}
+              </div>
             </details>
             {flights.length === 0 && <p className="card px-6 py-12 text-center text-lg">{t.noMatch}</p>}
             {upcoming.length > 0 && group(t.upcoming, upcoming, true, "text-leaf-deep")}
