@@ -61,7 +61,7 @@ export function WorldMap({
             data-route={key}
             d={path({ type: "LineString", coordinates }) ?? ""}
             className={`fill-none transition-[stroke-opacity,stroke-width] duration-200 ${
-              highlight && key !== highlight ? "stroke-muted/40" : "stroke-leaf"
+              highlight && key !== highlight ? "stroke-leaf/25" : "stroke-leaf"
             }`}
             strokeWidth={key === highlight ? 4 : 2}
             strokeLinecap="round"

@@ -32,7 +32,7 @@ const SKY: SkySpecification = {
 type RGBA = [number, number, number, number];
 const LIT: RGBA = [77, 140, 44, 255];
 const DIM: RGBA = [77, 140, 44, 56];
-const MUTED: RGBA = [106, 98, 92, 110];
+const MUTED: RGBA = [77, 140, 44, 70];
 // Arc height as a share of the route's length: long hauls climb higher.
 const ARC_HEIGHT = 0.3;
 

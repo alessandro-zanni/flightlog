@@ -91,7 +91,7 @@ export default async function Home({ searchParams }: Readonly<PageProps<"/">>) {
         </span>
         <span className="text-right text-sm sm:text-left">{f.airline}</span>
         <span className="hidden text-sm text-muted sm:block">{f.flight}</span>
-        <span className="hidden text-sm font-medium tracking-wide sm:block">{upcomingRow ? f.pnr : ""}</span>
+        <span className="hidden text-sm tracking-wide text-muted sm:block">{upcomingRow ? f.pnr : ""}</span>
       </Link>
     </li>
   );
@@ -103,11 +103,11 @@ export default async function Home({ searchParams }: Readonly<PageProps<"/">>) {
     </section>
   );
 
-  // A row of pill links for one filter, the current value filled in ink; the other filters are kept.
+  // A wrapping set of pill links for one filter, the current value filled in ink; the other filters are kept.
   const chips = (key: "year" | "airline" | "when", title: string, options: [string, string][]) => (
     <div role="group" aria-label={title}>
       <span className={label}>{title}</span>
-      <div className="-mx-3 flex gap-2 overflow-x-auto px-3 pb-1 [scrollbar-width:none]">
+      <div className="flex flex-wrap gap-2">
         {options.map(([value, text]) => {
           const params = new URLSearchParams(Object.entries({ ...filter, [key]: value }).filter(([, v]) => v));
           const on = filter[key] === value;
