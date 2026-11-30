@@ -28,14 +28,14 @@ export default async function EditFlightPage({ params, searchParams }: Readonly<
       error={typeof error === "string" ? error : undefined}
       footer={
         // Delete stands alone, far from Save, and asks twice: open the disclosure, then confirm.
-        <details className="mt-12 border-t-2 border-rule pt-6">
-          <summary className="w-fit cursor-pointer list-none [&::-webkit-details-marker]:hidden border-2 border-alert px-4 py-2.5 font-semibold text-alert hover:bg-alert hover:text-white">
+        <details className="mt-6 px-1">
+          <summary className="w-fit cursor-pointer list-none rounded-full border border-alert/40 px-5 py-2.5 font-medium text-alert transition-colors hover:bg-alert-soft [&::-webkit-details-marker]:hidden">
             {t.delete}
           </summary>
           <form action={deleteFlight} className="mt-4 flex flex-col items-start gap-3">
             <input type="hidden" name="id" value={flight.id} />
             <p className="text-muted">{t.deleteWarning}</p>
-            <button type="submit" className="bg-alert px-4 py-2.5 font-semibold text-white hover:bg-ink">{t.deleteConfirm}</button>
+            <button type="submit" className="rounded-full bg-alert px-5 py-2.5 font-medium text-white transition-colors hover:bg-alert/85">{t.deleteConfirm}</button>
           </form>
         </details>
       }

@@ -48,8 +48,8 @@
   sulle sole colonne visibili all'utente: la migration va applicata su staging e prod prima del codice
   (fatto su entrambi il 2026-10-29).
 - **Mappa MapLibre** (2026-11-02): MapLibre GL JS in proiezione globo, piatta (mercatore) da zoom 12, al posto
-  del globo `react-globe.gl` del 2026-10-29. Tile vettoriali gratuite CARTO Dark Matter, ricolorate con i token del
-  design; rotte come archi di cerchio massimo. Su touch la mappa si muove con due dita, così la pagina scorre.
+  del globo `react-globe.gl` del 2026-10-29. Tile vettoriali gratuite CARTO (Positron chiaro dal redesign del 2026-11-30, prima Dark Matter), ricolorate con
+  i token del design; rotte come archi di cerchio massimo. Su touch la mappa si muove con due dita, così la pagina scorre.
   Il worker di MapLibre va passato a `setWorkerUrl` (Turbopack sposta il modulo). Chunk circa 290 KB gzip più
   il worker (circa 150 KB), in lazy. Mappa creata e distrutta in un effect: risolve anche #4 (globo vuoto dopo
   il back con `cacheComponents`).
@@ -71,10 +71,15 @@
 - **Informativa privacy** (1.2.0): `/privacy`, pubblica (in `PUBLIC_ROUTES`), linkata da login e footer. L'email
   di contatto viene da `PRIVACY_CONTACT_EMAIL`, impostata su entrambi i progetti Vercel (ambiente Production):
   il repo è pubblico e l'email non deve finire nella history.
+- **Redesign** (2026-11-30): stile "carta d'imbarco morbida" su un cielo caldo (sistema in `DESIGN.md`), al posto
+  della segnaletica d'aeroporto del restyling #3, da tre immagini di riferimento scelte da Alessandro. Card bianche
+  traslucide, Outfit, un solo accento verde; il prossimo volo è un biglietto con tacche, il globo è chiaro e le
+  righe disegnano la rotta. I filtri sono pillole-link (restano nell'URL, senza bottone). Le icone dell'app escono
+  tutte da `scripts/icons.ts` (`bun scripts/icons.ts`), con un'icona maskable separata nel manifest.
 - **Stato del volo** (2026-11-05): enum `flight_status` (migration `flight_status`), modificabile dalla pagina
   del volo: Prenotato, Check-in fatto, Non partito (perso o rinunciato), Imbarco negato (overbooking), Cancellato.
   "Volato" non è uno stato: mappa e numeri contano un volo con il check-in fatto, o prenotato il cui giorno è
-  arrivato; gli altri tre restano nell'elenco barrati e non contano mai. La fascia "prossimo volo" li salta.
+  arrivato; gli altri tre restano nell'elenco con la rotta in grigio e il badge rosso, e non contano mai. La fascia "prossimo volo" li salta.
   - Check-in dall'import: nessuna compagnia manda una mail di check-in fatto. Ryanair rimanda lo stesso
     itinerario (stesso mittente, oggetto e microdata) per ogni modifica, anche per il bagaglio comprato al
     check-in. Quindi una mail su una tratta già presente, ricevuta da due giorni prima della partenza al giorno

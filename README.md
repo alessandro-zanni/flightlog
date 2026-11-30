@@ -22,7 +22,8 @@ utente creato (`private.is_owner()`): ogni account successivo non vede né scriv
 per errore si riaprono le registrazioni. Dopo una migration: `bun run db:types`.
 
 CSP in `next.config.ts`, senza nonce (renderebbero dinamica ogni pagina): una nuova origine esterna
-(mappe, API dal browser) va aggiunta lì.
+(mappe, API dal browser) va aggiunta lì. La Vercel Toolbar è spenta nelle impostazioni del team (preview
+e produzione): accesa, la CSP blocca `vercel.live` e su staging compare un errore in console.
 
 ## Deploy
 

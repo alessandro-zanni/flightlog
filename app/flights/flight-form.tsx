@@ -1,13 +1,13 @@
 import Link from "next/link";
-import { Arrow, Plane, Plate, Route } from "@/components/pictograms";
+import { Arrow, Chevron, RouteLine } from "@/components/pictograms";
 import { WorldMap, routeKey } from "@/components/world-map";
 import { FLIGHT_STATUSES, durationMin, type Flight } from "@/lib/flights";
 import type { getI18n } from "@/lib/i18n";
 
 type I18n = Awaited<ReturnType<typeof getI18n>>;
 
-const field = "block w-full border-2 border-ink bg-white px-3 py-2.5 text-lg";
-const label = "block text-sm font-semibold";
+const field = "field";
+const label = "mb-1.5 block text-sm font-medium text-muted";
 
 const hm = (time?: string | null) => time?.slice(0, 5);
 
@@ -23,7 +23,19 @@ function details(f: Flight, t: I18n["t"]) {
   ].filter(Boolean);
 }
 
-// One page shape for adding and editing: the sign band names the leg, the form sits on white below.
+// Back to the list: a round white button with its label, as in the rest of the app.
+export function BackLink({ href, label }: Readonly<{ href: string; label: string }>) {
+  return (
+    <Link href={href} className="group flex items-center gap-3 rounded-full font-medium">
+      <span className="flex size-11 items-center justify-center rounded-full bg-white shadow-[0_10px_24px_-12px_rgb(92_64_52/0.45)] motion-safe:transition-transform motion-safe:group-hover:-translate-x-0.5">
+        <Chevron className="size-5 rotate-180" />
+      </span>
+      {label}
+    </Link>
+  );
+}
+
+// One page shape for adding and editing: the route heads the page, the form sits in a card below.
 export function FlightPage({
   i18n,
   title,
@@ -43,35 +55,27 @@ export function FlightPage({
 }>) {
   const { t } = i18n;
   return (
-    <main className="flex flex-1 flex-col">
-      <header className="flex h-14 items-center bg-ink px-4 text-white">
-        <Link href="/" className="flex items-center gap-2 font-semibold hover:text-sign">
-          <Arrow className="size-5 rotate-180" />
-          {t.back}
-        </Link>
+    <main className="mx-auto flex w-full max-w-5xl flex-1 flex-col gap-5 px-4 pb-6 sm:px-6">
+      <header className="flex h-16 items-center pt-[env(safe-area-inset-top)]">
+        <BackLink href="/" label={t.back} />
       </header>
-      <div className="flex items-center gap-4 bg-sign px-4 py-4">
-        <Plate>
-          <Plane className="size-9" />
-        </Plate>
-        <div>
-          <h1 className="text-4xl leading-none font-extrabold tracking-tight sm:text-5xl">
-            {flight ? <Route from={flight.from} to={flight.to} sep={t.routeTo} /> : title}
-          </h1>
-          {flight && details(flight, t).map((line) => (
-            <p key={line} className="mt-2 font-semibold">
-              {line}
-            </p>
-          ))}
-        </div>
+      <div className="px-1">
+        <h1 className="text-4xl leading-none font-semibold tracking-tight sm:text-5xl">
+          {flight ? <RouteLine from={flight.from} to={flight.to} sep={t.routeTo} /> : title}
+        </h1>
+        {flight && details(flight, t).map((line) => (
+          <p key={line} className="mt-2 text-muted">
+            {line}
+          </p>
+        ))}
       </div>
 
-      <div className="mx-auto grid w-full max-w-5xl gap-8 px-4 py-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
-        <div>
+      <div className="grid items-start gap-5 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
+        <div className="card p-5 sm:p-6">
           <form action={action} className="grid grid-cols-2 content-start items-end gap-x-3 gap-y-4">
             {flight && <input type="hidden" name="id" value={flight.id} />}
             {error && (
-              <p role="alert" className="col-span-2 border-2 border-alert px-3 py-2 font-semibold text-alert">
+              <p role="alert" className="col-span-2 rounded-2xl bg-alert-soft px-4 py-3 font-medium text-alert">
                 {error === "duplicate" ? t.duplicate : t.saveFailed}
               </p>
             )}
@@ -89,7 +93,7 @@ export function FlightPage({
               <label key={key}>
                 <span className={label}>{t[key]}</span>
                 <input
-                  className={`${field} font-extrabold uppercase`}
+                  className={`${field} font-semibold uppercase`}
                   name={key}
                   defaultValue={flight?.[key]}
                   placeholder="BLQ"
@@ -109,14 +113,14 @@ export function FlightPage({
             {(["time", "arrivalTime"] as const).map((key) => (
               <label key={key}>
                 <span className={label}>
-                  {key === "time" ? t.departureTime : t.arrivalTime} <span className="font-normal text-muted">({t.optional})</span>
+                  {key === "time" ? t.departureTime : t.arrivalTime} <span className="font-normal">({t.optional})</span>
                 </span>
                 <input className={field} name={key} type="time" defaultValue={hm(flight?.[key]) ?? ""} />
               </label>
             ))}
             <label>
               <span className={label}>
-                {t.flightNo} <span className="font-normal text-muted">({t.optional})</span>
+                {t.flightNo} <span className="font-normal">({t.optional})</span>
               </span>
               <input
                 className={`${field} uppercase`}
@@ -128,7 +132,7 @@ export function FlightPage({
             </label>
             <label>
               <span className={label}>
-                {t.pnr} <span className="font-normal text-muted">({t.optional})</span>
+                {t.pnr} <span className="font-normal">({t.optional})</span>
               </span>
               <input
                 className={`${field} uppercase`}
@@ -138,14 +142,18 @@ export function FlightPage({
                 autoComplete="off"
               />
             </label>
-            <button type="submit" className="col-span-2 mt-2 flex items-center justify-center gap-3 bg-ink px-4 py-3.5 text-lg font-semibold text-white hover:bg-sign hover:text-ink">
+            <button type="submit" className="col-span-2 mt-2 flex items-center justify-center gap-3 rounded-full bg-ink px-4 py-4 text-lg font-medium text-white transition-colors hover:bg-ink/85">
               {flight ? t.save : t.create}
               <Arrow className="size-5" />
             </button>
           </form>
           {footer}
         </div>
-        {flight && <WorldMap flights={allFlights} label={t.mapLabel} highlight={routeKey(flight)} />}
+        {flight && (
+          <div className="card overflow-hidden p-0">
+            <WorldMap flights={allFlights} label={t.mapLabel} highlight={routeKey(flight)} />
+          </div>
+        )}
       </div>
     </main>
   );

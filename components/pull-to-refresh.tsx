@@ -3,7 +3,7 @@
 import { useRouter } from "next/navigation";
 import { useEffect, useState, useTransition } from "react";
 import { PULL_TRIGGER, pullOffset } from "@/lib/pull";
-import { Plate, SignArrow } from "./pictograms";
+import { Arrow, Plate } from "./pictograms";
 
 const PLATE = 40;
 
@@ -57,10 +57,10 @@ export function PullToRefresh({ label }: Readonly<{ label: string }>) {
     <output className="pointer-events-none fixed inset-x-0 top-0 z-50 flex justify-center">
       {(offset > 0 || pending) && (
         <span style={{ transform: `translateY(${(pending ? PULL_TRIGGER : offset) - PLATE}px)` }}>
-          {/* The arrow lights yellow once releasing will refresh, like a lit route. */}
+          {/* The arrow turns pale once releasing will refresh. */}
           <Plate className="size-10">
-            <SignArrow
-              className={`size-6 rotate-90 ${lit ? "text-sign" : ""} ${pending ? "motion-safe:animate-pulse" : ""}`}
+            <Arrow
+              className={`size-6 rotate-90 ${lit ? "" : "opacity-70"} ${pending ? "motion-safe:animate-pulse" : ""}`}
             />
           </Plate>
         </span>
