@@ -3,6 +3,7 @@
 import { refresh } from "next/cache";
 import { RedirectType, redirect } from "next/navigation";
 import { FLIGHT_STATUSES } from "@/lib/flights";
+import type { OutboxKind } from "@/lib/outbox";
 import { createClient, requireUser } from "@/lib/supabase/server";
 
 // A form field as text: FormData may also hold a File, which String() would turn into "[object File]".
@@ -44,32 +45,51 @@ function flightFromForm(formData: FormData) {
 }
 
 // 23505 = the (date, origin, destination, flight) unique constraint: the leg is already logged.
-const errorParam = (code: string) => (code === "23505" ? "duplicate" : "failed");
+const errorParam = (code: string): WriteResult => (code === "23505" ? "duplicate" : "failed");
+
+export type WriteResult = "ok" | "duplicate" | "failed";
+
+// The write itself, without the redirect: the forms and the offline queue share it.
+async function writeFlight(kind: OutboxKind, formData: FormData): Promise<WriteResult> {
+  const supabase = await requireUser();
+  const id = Number(formData.get("id"));
+  const flights = supabase.from("flights");
+  const write = {
+    add: () => flights.insert(flightFromForm(formData)),
+    update: () => flights.update(flightFromForm(formData)).eq("id", id),
+    delete: () => flights.delete().eq("id", id),
+  }[kind];
+  const { error } = await write();
+  return error ? errorParam(error.code) : "ok";
+}
 
 export async function addFlight(formData: FormData) {
-  const supabase = await requireUser();
-  const { error } = await supabase.from("flights").insert(flightFromForm(formData));
-  if (error) redirect(`/flights/new?error=${errorParam(error.code)}`);
+  const result = await writeFlight("add", formData);
+  if (result !== "ok") redirect(`/flights/new?error=${result}`);
   refresh();
   // Replace, so Back from the list does not reopen the form just submitted.
   redirect("/", RedirectType.replace);
 }
 
 export async function updateFlight(formData: FormData) {
-  const supabase = await requireUser();
-  const id = Number(formData.get("id"));
-  const { error } = await supabase.from("flights").update(flightFromForm(formData)).eq("id", id);
-  if (error) redirect(`/flights/${id}?error=${errorParam(error.code)}`);
+  const result = await writeFlight("update", formData);
+  if (result !== "ok") redirect(`/flights/${Number(formData.get("id"))}?error=${result}`);
   refresh();
   // Replace, so Back from the list does not reopen the form just submitted.
   redirect("/", RedirectType.replace);
 }
 
 export async function deleteFlight(formData: FormData) {
-  const supabase = await requireUser();
-  const { error } = await supabase.from("flights").delete().eq("id", Number(formData.get("id")));
-  if (error) throw new Error(error.message);
+  if ((await writeFlight("delete", formData)) !== "ok") throw new Error("Delete failed");
   refresh();
   // Replace, so Back from the list does not reopen the form just submitted.
   redirect("/", RedirectType.replace);
+}
+
+// A write made offline, sent when the network is back (components/offline.tsx). No redirect: the
+// caller stays where it is. An update or delete of a flight removed meanwhile touches no row: done.
+export async function replayFlight(kind: OutboxKind, formData: FormData) {
+  const result = await writeFlight(kind, formData);
+  if (result === "ok") refresh();
+  return result;
 }
