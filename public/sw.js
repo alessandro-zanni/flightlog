@@ -19,8 +19,13 @@ self.addEventListener("activate", (event) => {
   );
 });
 
+// A save still in flight at sign-out (a warm-up fetch) must not bring the copy back.
+let clearedAt = 0;
+
 self.addEventListener("message", (event) => {
-  if (event.data?.type === "clear") event.waitUntil(caches.delete(PAGES));
+  if (event.data?.type !== "clear") return;
+  clearedAt = Date.now();
+  event.waitUntil(caches.delete(PAGES));
 });
 
 self.addEventListener("fetch", (event) => {
@@ -50,20 +55,23 @@ async function cacheFirst(request) {
 async function networkFirst(event) {
   const { request } = event;
   try {
+    const startedAt = Date.now();
     const res = await fetch(request);
     // A redirect means no session (to /login): never save it over a good copy. The page streams
     // to the browser meanwhile; the copy is saved once the whole body has arrived.
-    if (res.ok && !res.redirected) event.waitUntil(save(request.url, res.clone()));
+    if (res.ok && !res.redirected) event.waitUntil(save(request.url, res.clone(), startedAt));
     return res;
   } catch {
     return (await caches.match(request.url, { cacheName: PAGES })) ?? offlinePage();
   }
 }
 
-async function save(url, res) {
+async function save(url, res, startedAt) {
+  const body = await res.blob();
+  if (startedAt <= clearedAt) return;
   const headers = new Headers(res.headers);
   headers.set("x-saved-at", new Date().toISOString());
-  const copy = new Response(await res.blob(), { status: res.status, headers });
+  const copy = new Response(body, { status: res.status, headers });
   await (await caches.open(PAGES)).put(url, copy);
 }
 
