@@ -58,6 +58,8 @@ const en = {
   gate: "Gate",
   departureTime: "Departure time",
   arrivalTime: "Arrival time",
+  offline: "Offline",
+  offlineSavedAt: "Offline · copy from {at}",
 };
 
 const it: typeof en = {
@@ -118,6 +120,8 @@ const it: typeof en = {
   gate: "Gate",
   departureTime: "Ora di partenza",
   arrivalTime: "Ora di arrivo",
+  offline: "Offline",
+  offlineSavedAt: "Offline · copia del {at}",
 };
 
 export type Locale = "en" | "it";
