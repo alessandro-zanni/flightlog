@@ -34,6 +34,7 @@ export function Offline({ locale, label, savedAtLabel, pendingLabels }: Readonly
       if (sending.current || !navigator.onLine || location.pathname === "/login" || list().length === 0) return;
       sending.current = true;
       let sent = 0;
+      // One at a time, in order: an edit must not overtake the add it depends on.
       for (const entry of list()) {
         const result = await replayFlight(entry.kind, toFormData(entry)).catch(() => "failed" as const);
         if (result === "failed") continue;
@@ -44,7 +45,7 @@ export function Offline({ locale, label, savedAtLabel, pendingLabels }: Readonly
       setPending(list().length);
       if (sent) router.refresh();
     };
-    send();
+    void send();
     addEventListener("online", send);
     addEventListener("outbox", send);
     return () => {
@@ -55,15 +56,19 @@ export function Offline({ locale, label, savedAtLabel, pendingLabels }: Readonly
 
   useEffect(() => {
     if (process.env.NODE_ENV !== "production" || !("serviceWorker" in navigator)) return;
-    navigator.serviceWorker.register("/sw.js").then(() => {
-      if (navigator.onLine) WARM.filter((p) => p !== location.pathname).forEach((p) => fetch(p, { headers: { accept: "text/html" } }).catch(() => {}));
-    });
+    navigator.serviceWorker
+      .register("/sw.js")
+      .then(() => {
+        if (navigator.onLine) WARM.filter((p) => p !== location.pathname).forEach((p) => fetch(p, { headers: { accept: "text/html" } }).catch(() => {}));
+      })
+      .catch(() => {}); // No service worker: the app still works online.
 
     const update = () => {
       setOffline(!navigator.onLine);
       caches
         .match(location.href, { cacheName: "pages" })
-        .then((res) => setSavedAt(res?.headers.get("x-saved-at") ?? null));
+        .then((res) => setSavedAt(res?.headers.get("x-saved-at") ?? null))
+        .catch(() => setSavedAt(null));
     };
     update();
     addEventListener("online", update);
@@ -78,11 +83,12 @@ export function Offline({ locale, label, savedAtLabel, pendingLabels }: Readonly
   const at = savedAt
     ? new Date(savedAt).toLocaleString(locale === "it" ? "it-IT" : "en-GB", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" })
     : null;
+  const pendingText = pending === 1 ? pendingLabels[0] : pendingLabels[1].replace("{n}", String(pending));
   return (
     <p role="status" className="px-4 pt-2 text-center text-sm text-muted">
       {offline && (at ? savedAtLabel.replace("{at}", at) : label)}
       {offline && pending > 0 && " · "}
-      {pending > 0 && (pending === 1 ? pendingLabels[0] : pendingLabels[1].replace("{n}", String(pending)))}
+      {pending > 0 && pendingText}
     </p>
   );
 }
