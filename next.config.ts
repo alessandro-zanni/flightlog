@@ -19,7 +19,11 @@ const csp = [
 
 const nextConfig: NextConfig = {
   async headers() {
-    return [{ source: "/(.*)", headers: [{ key: "Content-Security-Policy", value: csp }] }];
+    return [
+      { source: "/(.*)", headers: [{ key: "Content-Security-Policy", value: csp }] },
+      // The service worker must never come from a cache, or an update never reaches the phone.
+      { source: "/sw.js", headers: [{ key: "Cache-Control", value: "no-cache, no-store, must-revalidate" }] },
+    ];
   },
   cacheComponents: true,
   partialPrefetching: true,
