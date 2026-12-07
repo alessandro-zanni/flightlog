@@ -1,5 +1,6 @@
 import { notFound } from "next/navigation";
 import { deleteFlight, updateFlight } from "@/app/actions";
+import { OfflineForm } from "@/components/offline-form";
 import { FlightPage } from "@/app/flights/flight-form";
 import { FLIGHT_COLUMNS } from "@/lib/flights";
 import { getI18n } from "@/lib/i18n";
@@ -32,11 +33,11 @@ export default async function EditFlightPage({ params, searchParams }: Readonly<
           <summary className="w-fit cursor-pointer list-none rounded-full border border-alert/40 px-5 py-2.5 font-medium text-alert transition-colors hover:bg-alert-soft [&::-webkit-details-marker]:hidden">
             {t.delete}
           </summary>
-          <form action={deleteFlight} className="mt-4 flex flex-col items-start gap-3">
+          <OfflineForm action={deleteFlight} kind="delete" className="mt-4 flex flex-col items-start gap-3">
             <input type="hidden" name="id" value={flight.id} />
             <p className="text-muted">{t.deleteWarning}</p>
             <button type="submit" className="rounded-full bg-alert px-5 py-2.5 font-medium text-white transition-colors hover:bg-alert/85">{t.deleteConfirm}</button>
-          </form>
+          </OfflineForm>
         </details>
       }
     />

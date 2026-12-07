@@ -60,6 +60,8 @@ const en = {
   arrivalTime: "Arrival time",
   offline: "Offline",
   offlineSavedAt: "Offline · copy from {at}",
+  offlinePending: "{n} changes waiting for the network",
+  offlinePendingOne: "1 change waiting for the network",
 };
 
 const it: typeof en = {
@@ -122,6 +124,8 @@ const it: typeof en = {
   arrivalTime: "Ora di arrivo",
   offline: "Offline",
   offlineSavedAt: "Offline · copia del {at}",
+  offlinePending: "{n} modifiche in attesa di rete",
+  offlinePendingOne: "1 modifica in attesa di rete",
 };
 
 export type Locale = "en" | "it";
