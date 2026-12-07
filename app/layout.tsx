@@ -31,7 +31,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang={locale} className={`${outfit.variable} h-full antialiased`}>
       <body className="flex min-h-full flex-col">
-        <Offline locale={locale} label={t.offline} savedAtLabel={t.offlineSavedAt} />
+        <Offline locale={locale} label={t.offline} savedAtLabel={t.offlineSavedAt} pendingLabels={[t.offlinePendingOne, t.offlinePending]} />
         <PullToRefresh label={t.refreshing} />
         {children}
         <Analytics />

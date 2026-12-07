@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { OfflineForm } from "@/components/offline-form";
 import { Arrow, Chevron, RouteLine } from "@/components/pictograms";
 import { WorldMap, routeKey } from "@/components/world-map";
 import { FLIGHT_STATUSES, durationMin, type Flight } from "@/lib/flights";
@@ -72,7 +73,7 @@ export function FlightPage({
 
       <div className="grid items-start gap-5 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
         <div className="card p-5 sm:p-6">
-          <form action={action} className="grid grid-cols-2 content-start items-end gap-x-3 gap-y-4">
+          <OfflineForm action={action} kind={flight ? "update" : "add"} className="grid grid-cols-2 content-start items-end gap-x-3 gap-y-4">
             {flight && <input type="hidden" name="id" value={flight.id} />}
             {error && (
               <p role="alert" className="col-span-2 rounded-2xl bg-alert-soft px-4 py-3 font-medium text-alert">
@@ -146,7 +147,7 @@ export function FlightPage({
               {flight ? t.save : t.create}
               <Arrow className="size-5" />
             </button>
-          </form>
+          </OfflineForm>
           {footer}
         </div>
         {flight && (

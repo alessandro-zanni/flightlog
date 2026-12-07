@@ -73,6 +73,21 @@ async function save(url, res, startedAt) {
   headers.set("x-saved-at", new Date().toISOString());
   const copy = new Response(body, { status: res.status, headers });
   await (await caches.open(PAGES)).put(url, copy);
+  await saveAssets(await body.text());
+}
+
+// The build files a saved page needs (its JS chunks, CSS, fonts): a page saved by the warm-up was
+// never opened, so without these it would show offline but never come alive.
+async function saveAssets(html) {
+  const cache = await caches.open(STATIC);
+  const paths = new Set(html.match(/\/_next\/static\/[^"'\\\s)]+/g) ?? []);
+  await Promise.all(
+    [...paths].map(async (path) => {
+      if (await cache.match(path)) return;
+      const res = await fetch(path).catch(() => null);
+      if (res?.ok) await cache.put(path, res);
+    }),
+  );
 }
 
 function offlinePage() {
