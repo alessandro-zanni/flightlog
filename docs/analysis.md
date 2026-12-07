@@ -96,6 +96,20 @@
     degli aeroporti; gli orari si possono inserire a mano.
   - **Live Activities**: restano spente, niente API a pagamento.
 
+## Offline (1.6.0, 2026-12-07)
+
+- **Lettura**: `public/sw.js` tiene la copia di ogni pagina aperta online (rete prima, poi la copia
+  con la sua data) e i file di build che usa. `/` e `/flights/new` si salvano a ogni apertura; un
+  volo si apre offline solo se è stato aperto almeno una volta con la rete. Il globo senza rete non
+  ha le tile: resta la mappa SVG sotto. L'uscita cancella la copia.
+- **Scrittura**: aggiungi, modifica ed elimina passano da `components/offline-form.tsx`. Senza rete
+  (o se la server action fallisce per rete) la scrittura va nella coda `lib/outbox.ts`
+  (`localStorage`), mandata in ordine da `components/offline.tsx` al ritorno della rete o alla
+  prossima apertura con `replayFlight`. Un duplicato conta come fatto; un errore resta in coda.
+- **Limiti scelti**: le modifiche in attesa non si vedono in lista e mappa finché non partono (la
+  riga "N modifiche in attesa di rete" lo dice); vince l'ultima scrittura; l'uscita non svuota la
+  coda, che parte al login successivo.
+
 ## Dati storici: stato (2026-10-27)
 - Ryanair myRyanair: elenco prenotazioni passate, dettaglio visibile solo per le recenti. Dettagli presi da email Itinerary. Elenco in `docs/ryanair-bookings.md`.
 - Takeout account terziario: 989 messaggi (2015-2026), nessun volo. Script riusabile: `scripts/mbox-flights.py`.
