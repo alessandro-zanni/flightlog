@@ -1,6 +1,6 @@
 import Link from "next/link";
-import { signOut } from "@/app/actions";
 import { Chevron, Plane, Plate, Plus, Route, RouteLine } from "@/components/pictograms";
+import { SignOut } from "@/components/sign-out";
 import { routeKey, WorldMap } from "@/components/world-map";
 import { refreshDepartures } from "@/lib/departure";
 import { active, airports, counts, FLIGHT_COLUMNS, filterFlights, stats, type Flight, type FlightFilter } from "@/lib/flights";
@@ -240,9 +240,7 @@ export default async function Home({ searchParams }: Readonly<PageProps<"/">>) {
       )}
       <footer className="mt-auto flex justify-end gap-6 px-1 pt-4 pb-[env(safe-area-inset-bottom)]">
         <Link href="/privacy" className="text-sm text-muted hover:text-ink">{t.privacy}</Link>
-        <form action={signOut}>
-          <button type="submit" className="text-sm text-muted hover:text-ink">{t.signOut}</button>
-        </form>
+        <SignOut label={t.signOut} />
       </footer>
     </main>
   );
