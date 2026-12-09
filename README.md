@@ -77,6 +77,12 @@ Inoltra (a mano o con un filtro Gmail) le conferme di volo a `flights@alessandro
 - Su Vercel prod, oltre alle variabili Supabase: `INBOUND_SECRET`, `SUPABASE_SECRET_KEY`,
   `ANTHROPIC_API_KEY`. Staging non riceve mail.
 
+## Dipendenze bloccate
+
+- `maplibre-gl` resta su `~6.18`: la 6.19 ha tolto il `transform` interno che `@deck.gl/mapbox` 9.4
+  legge ancora (lo shim in `components/globe-scene.tsx` non basta più). Si sblocca quando deck.gl
+  supporta il nuovo modello della camera di MapLibre.
+
 ## Static analysis
 
 SonarQube in locale, istanza condivisa in `~/projects/sonarqube` (Docker, non in CI), project key
