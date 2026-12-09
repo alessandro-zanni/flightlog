@@ -38,7 +38,7 @@ Account dedicati (`azanni-flightlog` su Vercel, org "Flightlog" su Supabase), to
 - Push su `main`/`develop` → `.github/workflows/deploy.yml` (lint, typecheck, test, deploy). Unico
   secret GitHub: `VERCEL_TOKEN`. Un solo progetto Vercel: env di staging sul target Preview,
   protezione Standard (preview dietro login, produzione pubblica).
-- Migration: `supabase link --project-ref <ref>` + `supabase db push --linked`, prima su staging, poi
+- Migration: `bunx supabase link --project-ref <ref>` + `bunx supabase db push --remote`, prima su staging, poi
   su prod, **prima** del push del codice che le usa. Poi advisor su entrambi.
 - DNS su Cloudflare (CNAME "DNS only" + TXT `_vercel`: il dominio appartiene all'account Vercel
   personale). Prod senza protezione Vercel: l'app ha il suo login.
