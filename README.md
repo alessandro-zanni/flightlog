@@ -81,6 +81,20 @@ Inoltra (a mano o con un filtro Gmail) le conferme di volo a `flights@alessandro
 - Su Vercel prod, oltre alle variabili Supabase: `INBOUND_SECRET`, `SUPABASE_SECRET_KEY`,
   `ANTHROPIC_API_KEY`. Staging non riceve mail.
 
+## Connettore Claude
+
+Server MCP remoto su `/api/mcp`, in sola lettura, con un solo tool: `prossimi_voli` (lo usa il widget iPhone).
+Login con l'OAuth server di Supabase, consenso su `/oauth/consent`. I tool usano il token dell'utente; le policy
+`flights_oauth_no_*` impediscono di scrivere ai token con claim `client_id`.
+
+- Supabase, per ogni ambiente: Authentication → OAuth Server acceso, "Allow Dynamic OAuth Apps" acceso, path
+  `/oauth/consent`, Site URL uguale al dominio dell'app. In locale è già in `supabase/config.toml`; il consenso
+  torna su `site_url` (porta 3000).
+- Claude: Impostazioni → Connettori → connettore personalizzato, `https://flightlog.alessandrozanni.dev/api/mcp`.
+  Dopo aver aggiunto o cambiato un tool: "Aggiorna elenco strumenti".
+- Lo staging è dietro il login Vercel, Claude non lo raggiunge: il giro con Claude si prova solo in produzione.
+- I gate sono quelli salvati: il tool non chiama AeroDataBox, li aggiorna solo l'apertura dell'app.
+
 ## Dipendenze bloccate
 
 - `maplibre-gl` resta su `~6.18`: la 6.19 ha tolto il `transform` interno che `@deck.gl/mapbox` 9.4

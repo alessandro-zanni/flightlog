@@ -94,6 +94,10 @@
   colonna a parte e vale l'ultimo avviso arrivato; si azzera se il volo cambia data, tratta o numero. Uno stimato
   precedente al previsto è dopo mezzanotte: il volo resta tra i prossimi fino al giorno dopo (`departsOn`). Altre
   compagnie e lingue: si aggiunge la frase al primo avviso vero. Check-in e gate valgono sull'orario previsto.
+- **Connettore Claude** (2026-12-17): server MCP in sola lettura per il widget iPhone, che non può contenere chiavi
+  e prima leggeva le mail in Gmail. Login OAuth di Supabase, RLS attiva, niente service role. Il pulsante "Fatto"
+  resta nel widget: nessun tool di scrittura. Il tocco sul widget apre il browser predefinito e non l'app installata:
+  iOS non apre le web app della Home dai link. Setup nel README.
 - **Prossimo lavoro**: recupero dei voli storici mancanti (#2).
 - **Da fare** (richieste del 2026-10-30; mappa e archi sono fatti, sopra):
   - **Dettagli volo**: fatto. Orario e terminal dalle mail, gate e terminal da AeroDataBox per i voli imminenti
