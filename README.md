@@ -68,6 +68,10 @@ Inoltra (a mano o con un filtro Gmail) le conferme di volo a `flights@alessandro
      ma se una tratta della mail viene scartata (tratta o compagnia non valide) non si rimuove niente.
    Un volo spostato (data, tratta o numero, a mano o da mail) perde i gate e rifà la ricerca del gate.
    Una mail senza tratte non tocca niente. Costo: circa 0,001 $ a mail.
+   Gli avvisi di ritardo (Ryanair, oggetto "Volo ritardato" o "has been delayed") non passano dal modello:
+   `delayNotice` legge PNR e volo dall'oggetto e il nuovo orario dal corpo, e lo salva in
+   `departure_estimated_time` sul volo di quel giorno. `departure_time` resta l'orario previsto. Senza nuovo
+   orario, o per un volo che non c'è, la mail è accettata e ignorata; se l'oggetto non si legge, bounce.
 4. Nessun volo trovato o errore → il Worker rifiuta la mail: arriva un bounce al mittente, nessuna
    mail si perde in silenzio.
 

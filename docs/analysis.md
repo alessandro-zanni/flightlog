@@ -89,6 +89,11 @@
     Un itinerario completo che non elenca più una tratta la elimina ancora (cambio non dichiarato).
   - Non partito e Imbarco negato si mettono solo a mano e l'import non tocca mai quelle righe: una mail di
     riprotezione aggiunge il volo nuovo e quello vecchio resta registrato.
+- **Ritardi** (2026-12-17): dagli avvisi Ryanair in italiano e inglese, letti con due regex e non dal modello, che
+  prenderebbe il nuovo orario per un cambio di programma e segnerebbe il check-in. L'orario stimato sta in una
+  colonna a parte e vale l'ultimo avviso arrivato; si azzera se il volo cambia data, tratta o numero. Uno stimato
+  precedente al previsto è dopo mezzanotte: il volo resta tra i prossimi fino al giorno dopo (`departsOn`). Altre
+  compagnie e lingue: si aggiunge la frase al primo avviso vero. Check-in e gate valgono sull'orario previsto.
 - **Prossimo lavoro**: recupero dei voli storici mancanti (#2).
 - **Da fare** (richieste del 2026-10-30; mappa e archi sono fatti, sopra):
   - **Dettagli volo**: fatto. Orario e terminal dalle mail, gate e terminal da AeroDataBox per i voli imminenti
