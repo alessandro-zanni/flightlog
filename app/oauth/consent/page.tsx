@@ -35,10 +35,10 @@ export default async function ConsentPage({ searchParams }: Readonly<PageProps<"
             </p>
             <form action={decideAuthorization} className="mt-2 flex flex-col gap-2">
               <input type="hidden" name="authorization_id" value={data.authorization_id} />
-              <button name="decision" value="approve" className="rounded-full bg-ink px-4 py-4 text-lg font-medium text-white transition-colors hover:bg-ink/85">
+              <button type="submit" name="decision" value="approve" className="rounded-full bg-ink px-4 py-4 text-lg font-medium text-white transition-colors hover:bg-ink/85">
                 {t.connectAllow}
               </button>
-              <button name="decision" value="deny" className="rounded-full px-4 py-3 font-medium text-muted transition-colors hover:text-ink">
+              <button type="submit" name="decision" value="deny" className="rounded-full px-4 py-3 font-medium text-muted transition-colors hover:text-ink">
                 {t.connectDeny}
               </button>
             </form>

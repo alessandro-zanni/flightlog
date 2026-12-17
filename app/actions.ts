@@ -20,7 +20,7 @@ export async function signIn(formData: FormData) {
     password: field(formData, "password"),
   });
   const next = consentPath(formData.get("next"));
-  if (error) redirect(`/login?error=1${next ? `&next=${encodeURIComponent(next)}` : ""}`);
+  if (error) redirect(`/login?${new URLSearchParams({ error: "1", ...(next && { next }) })}`);
   redirect(next ?? "/");
 }
 
