@@ -87,7 +87,7 @@ Server MCP remoto su `/api/mcp`, in sola lettura, con un solo tool: `prossimi_vo
 Login con l'OAuth server di Supabase, consenso su `/oauth/consent`. I tool usano il token dell'utente; le policy
 `flights_oauth_no_*` impediscono di scrivere ai token con claim `client_id`.
 
-- Supabase, per ogni ambiente: Authentication → OAuth Server acceso, "Allow Dynamic OAuth Apps" acceso, path
+- Supabase, solo prod (su staging è spento: Claude non lo raggiunge): Authentication → OAuth Server acceso, "Allow Dynamic OAuth Apps" acceso, path
   `/oauth/consent`, Site URL uguale al dominio dell'app. In locale è già in `supabase/config.toml`; il consenso
   torna su `site_url` (porta 3000).
 - Claude: Impostazioni → Connettori → connettore personalizzato, `https://flightlog.alessandrozanni.dev/api/mcp`.
