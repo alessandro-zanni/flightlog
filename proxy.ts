@@ -1,8 +1,10 @@
 import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
+import { consentPath } from "@/lib/consent";
 
-// /api/inbound authenticates the Email Worker with its own secret, not a session.
-const PUBLIC_ROUTES = ["/login", "/privacy", "/api/inbound"];
+// /api/inbound authenticates the Email Worker with its own secret, /api/mcp the Claude connector with an OAuth token:
+// neither has a session. /.well-known tells Claude where to sign in.
+const PUBLIC_ROUTES = ["/login", "/privacy", "/api/inbound", "/api/mcp", "/.well-known/"];
 
 export async function proxy(request: NextRequest) {
   let response = NextResponse.next({ request });
@@ -29,7 +31,13 @@ export async function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
   const isPublic = PUBLIC_ROUTES.some((route) => pathname.startsWith(route));
 
-  if (!data?.claims && !isPublic) return NextResponse.redirect(new URL("/login", request.url));
+  if (!data?.claims && !isPublic) {
+    const login = new URL("/login", request.url);
+    // Claude's connection resumes after signing in.
+    const next = consentPath(pathname + request.nextUrl.search);
+    if (next) login.searchParams.set("next", next);
+    return NextResponse.redirect(login);
+  }
   if (data?.claims && pathname === "/login") return NextResponse.redirect(new URL("/", request.url));
   return response;
 }
