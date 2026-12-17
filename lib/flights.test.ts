@@ -1,5 +1,5 @@
 import { expect, test } from "bun:test";
-import { counts, distanceKm, durationMin, filterFlights, stats } from "./flights";
+import { counts, delayed, departsOn, distanceKm, durationMin, filterFlights, stats } from "./flights";
 
 const db = {
   BLQ: { name: "Bologna", city: "Bologna", country: "IT", lat: 44.5354, lon: 11.2887, tz: "Europe/Rome" },
@@ -69,4 +69,15 @@ test("stats hours mix real durations and the 800 km/h estimate", () => {
     db,
   );
   expect(s.hours).toBe(Math.round(10 + km / 800));
+});
+
+test("a delay past midnight leaves the next day, the flight stays upcoming", () => {
+  const f = { date: "2026-12-20", from: "BLQ", to: "BCN", airline: "Ryanair", time: "22:30:00" };
+  const late = { ...f, estimatedTime: "00:15:00" };
+  expect([departsOn(f), departsOn({ ...f, estimatedTime: "23:40:00" }), departsOn(late)]).toEqual(["2026-12-20", "2026-12-20", "2026-12-21"]);
+  expect(filterFlights([late], { when: "upcoming" }, "2026-12-21", db)).toHaveLength(1);
+  // No scheduled time to compare with: the day stays. Cancelled, or back on time: no delay.
+  expect(departsOn({ ...late, time: null })).toBe("2026-12-20");
+  expect(delayed({ ...late, status: "cancelled" })).toBe(false);
+  expect(delayed({ ...f, estimatedTime: "22:30:00" })).toBe(false);
 });

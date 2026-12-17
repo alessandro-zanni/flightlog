@@ -266,6 +266,7 @@ Calm, black, round.
 
 ### Badges
 - **Active status** (booked, checked in, flown): leaf mist fill, deep leaf text, pill.
+- **Delayed:** white fill, hairline border, ink text, pill: neither a stop (red) nor business as usual (green). The scheduled time stays beside the new one, struck through in muted grey at 400.
 - **Cancelled:** blush fill, brick text, pill; the row's route line turns muted grey (codes, dots and a grey Plate).
 - **Countdown** ("in 3 days"): solid deep leaf, white text, top right of the ticket.
 
