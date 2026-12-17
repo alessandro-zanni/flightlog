@@ -11,6 +11,7 @@ export type Flight = {
   pnr?: string | null;
   status?: FlightStatus;
   time?: string | null;
+  estimatedTime?: string | null;
   terminal?: string | null;
   gate?: string | null;
   checkedAt?: string | null;
@@ -27,7 +28,7 @@ export const airports = airportsJson as Record<string, Airport>;
 
 // DB columns are origin/destination ("from"/"to" are SQL keywords); alias back to the app's shape.
 export const FLIGHT_COLUMNS =
-  "id, date, from:origin, to:destination, airline, flight, pnr, status, time:departure_time, terminal:departure_terminal, gate:departure_gate, checkedAt:departure_checked_at, arrivalTime:arrival_time, arrivalTerminal:arrival_terminal, arrivalGate:arrival_gate";
+  "id, date, from:origin, to:destination, airline, flight, pnr, status, time:departure_time, estimatedTime:departure_estimated_time, terminal:departure_terminal, gate:departure_gate, checkedAt:departure_checked_at, arrivalTime:arrival_time, arrivalTerminal:arrival_terminal, arrivalGate:arrival_gate";
 
 // "Flown" is not stored: a booked flight counts in stats and on the map once its day comes, a checked-in one
 // at once. Missed, denied and cancelled flights stay in the list and never count.
@@ -35,6 +36,15 @@ export const counts = (f: Flight, now: string) => f.status === "checked_in" || (
 
 // Booked or checked in: a flight that happens or happened. The others are kept on record, struck through.
 export const active = (f: Flight) => f.status === undefined || f.status === "booked" || f.status === "checked_in";
+
+// Delayed: an airline notice gave a later departure time for a flight still on.
+export const delayed = (f: Flight) => active(f) && !!f.estimatedTime && f.estimatedTime !== f.time;
+
+// The day it actually leaves: a delay past midnight gives a time earlier than the scheduled one.
+export function departsOn(f: Flight): string {
+  if (!delayed(f) || !f.time || f.estimatedTime! > f.time) return f.date;
+  return new Date(Date.parse(f.date) + 86_400_000).toISOString().slice(0, 10);
+}
 
 const EARTH_KM = 6371;
 const rad = (d: number) => (d * Math.PI) / 180;
@@ -94,8 +104,8 @@ export function filterFlights<T extends Flight>(list: T[], f: FlightFilter, now:
   return list.filter((x) => {
     if (f.year && !x.date.startsWith(f.year)) return false;
     if (f.airline && x.airline !== f.airline) return false;
-    if (f.when === "upcoming" && x.date < now) return false;
-    if (f.when === "past" && x.date >= now) return false;
+    if (f.when === "upcoming" && departsOn(x) < now) return false;
+    if (f.when === "past" && departsOn(x) >= now) return false;
     const fields = [x.from + x.to, db[x.from]?.city, db[x.to]?.city, x.flight];
     return !q || fields.some((s) => s && squash(s).includes(q));
   });

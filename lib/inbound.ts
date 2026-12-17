@@ -331,6 +331,31 @@ export function mentionedDates(ex: Extraction): string[] {
   return [...new Set(dates.filter((d) => /^\d{4}-\d{2}-\d{2}$/.test(d)))];
 }
 
+// A delay notice (Ryanair, Italian or English), read without the model, which would take the new time for a schedule
+// change. Known by its subject, not the sender, so one forwarded by hand is caught too. The body states the new
+// time in one fixed sentence; the notices past two hours or once on board state none.
+// ponytail: add the sentence of another language or airline when its first notice shows up.
+export type Delay = { pnr: string; flight: string; time: string | null };
+
+export const isDelayNotice = (email: InboundEmail) => /volo ritardato|your flight .* has been delayed/i.test(email.subject);
+
+// null: a delay notice whose flight or booking reference cannot be read.
+export function delayNotice(email: InboundEmail): Delay | null {
+  const flight = /\b([A-Z][A-Z\d] ?\d{1,4})\b/.exec(email.subject)?.[1].replace(" ", "");
+  const pnr = /(?:prenotazione Ryanair:|booking reference:?)\s*([A-Z\d]{5,8})\b/i.exec(email.subject)?.[1].toUpperCase();
+  if (!flight || !pnr) return null;
+  const time = /(?:orario di partenza stimato è|estimated departure time is)\s*(\d{2}:\d{2})/i.exec(emailBody(email).replace(/\s+/g, " "))?.[1];
+  return { pnr, flight, time: clockTime(time) ?? null };
+}
+
+// The first notice does not state the flight's date: take the row closest to the day the mail arrived, at most a
+// day away, so an old notice forwarded again never lands on another flight.
+export function delayedRow<T extends Pick<Row, "date">>(rows: T[], receivedAt: string | undefined): T | undefined {
+  const day = new Date(receivedAt || Date.now()).toISOString().slice(0, 10);
+  const away = (r: T) => Math.abs(Date.parse(r.date) - Date.parse(day)) / 86_400_000;
+  return rows.filter((r) => away(r) <= 1).sort((a, b) => away(a) - away(b))[0];
+}
+
 export async function extractFlights(email: InboundEmail, client = new Anthropic()): Promise<Extraction> {
   const response = await client.messages.create({
     model: "claude-haiku-5-5",
