@@ -74,12 +74,12 @@ export default async function Home({ searchParams }: Readonly<PageProps<"/">>) {
     </>
   );
 
+  const badgeTone = (f: Flight) => {
+    if (delayed(f)) return "border border-line bg-white text-ink";
+    return active(f) ? "bg-leaf-soft text-leaf-deep" : "bg-alert-soft text-alert";
+  };
   const badge = (f: Flight) => (
-    <span
-      className={`mt-1 inline-block rounded-full px-2 py-0.5 text-xs font-medium ${
-        delayed(f) ? "border border-line bg-white text-ink" : active(f) ? "bg-leaf-soft text-leaf-deep" : "bg-alert-soft text-alert"
-      }`}
-    >
+    <span className={`mt-1 inline-block rounded-full px-2 py-0.5 text-xs font-medium ${badgeTone(f)}`}>
       {delayed(f) ? t.delayed : t[f.status ?? "booked"]}
     </span>
   );
