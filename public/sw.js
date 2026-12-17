@@ -6,7 +6,7 @@
 const VERSION = "v1";
 const STATIC = `static-${VERSION}`;
 const PAGES = "pages";
-const SKIP = ["/api/", "/login"];
+const SKIP = ["/api/", "/login", "/oauth/"];
 
 self.addEventListener("install", () => self.skipWaiting());
 

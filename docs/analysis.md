@@ -89,12 +89,35 @@
     Un itinerario completo che non elenca più una tratta la elimina ancora (cambio non dichiarato).
   - Non partito e Imbarco negato si mettono solo a mano e l'import non tocca mai quelle righe: una mail di
     riprotezione aggiunge il volo nuovo e quello vecchio resta registrato.
+- **Ritardi** (2026-12-17): dagli avvisi Ryanair in italiano e inglese, letti con due regex e non dal modello, che
+  prenderebbe il nuovo orario per un cambio di programma e segnerebbe il check-in. L'orario stimato sta in una
+  colonna a parte e vale l'ultimo avviso arrivato; si azzera se il volo cambia data, tratta o numero. Uno stimato
+  precedente al previsto è dopo mezzanotte: il volo resta tra i prossimi fino al giorno dopo (`departsOn`). Altre
+  compagnie e lingue: si aggiunge la frase al primo avviso vero. Check-in e gate valgono sull'orario previsto.
+- **Connettore Claude** (2026-12-17): server MCP in sola lettura per il widget iPhone, che non può contenere chiavi
+  e prima leggeva le mail in Gmail. Login OAuth di Supabase, RLS attiva, niente service role. Il pulsante "Fatto"
+  resta nel widget: nessun tool di scrittura. Il tocco sul widget apre il browser predefinito e non l'app installata:
+  iOS non apre le web app della Home dai link. Setup nel README.
 - **Prossimo lavoro**: recupero dei voli storici mancanti (#2).
 - **Da fare** (richieste del 2026-10-30; mappa e archi sono fatti, sopra):
   - **Dettagli volo**: fatto. Orario e terminal dalle mail, gate e terminal da AeroDataBox per i voli imminenti
     (vedi `docs/data-sources.md`). Dal 2026-11-17 anche arrivo (ora, terminal, gate) e durata reale con i fusi
     degli aeroporti; gli orari si possono inserire a mano.
   - **Live Activities**: restano spente, niente API a pagamento.
+
+## Offline (1.6.0, 2026-12-07)
+
+- **Lettura**: `public/sw.js` tiene la copia di ogni pagina aperta online (rete prima, poi la copia
+  con la sua data) e i file di build che usa. `/` e `/flights/new` si salvano a ogni apertura; un
+  volo si apre offline solo se è stato aperto almeno una volta con la rete. Il globo senza rete non
+  ha le tile: resta la mappa SVG sotto. L'uscita cancella la copia.
+- **Scrittura**: aggiungi, modifica ed elimina passano da `components/offline-form.tsx`. Senza rete
+  (o se la server action fallisce per rete) la scrittura va nella coda `lib/outbox.ts`
+  (`localStorage`), mandata in ordine da `components/offline.tsx` al ritorno della rete o alla
+  prossima apertura con `replayFlight`. Un duplicato conta come fatto; un errore resta in coda.
+- **Limiti scelti**: le modifiche in attesa non si vedono in lista e mappa finché non partono (la
+  riga "N modifiche in attesa di rete" lo dice); vince l'ultima scrittura; l'uscita non svuota la
+  coda, che parte al login successivo.
 
 ## Dati storici: stato (2026-10-27)
 - Ryanair myRyanair: elenco prenotazioni passate, dettaglio visibile solo per le recenti. Dettagli presi da email Itinerary. Elenco in `docs/ryanair-bookings.md`.

@@ -1,9 +1,10 @@
 import Link from "next/link";
+import type { ReactNode } from "react";
 import { Chevron, Plane, Plate, Plus, Route, RouteLine } from "@/components/pictograms";
 import { SignOut } from "@/components/sign-out";
 import { routeKey, WorldMap } from "@/components/world-map";
 import { refreshDepartures } from "@/lib/departure";
-import { active, airports, counts, FLIGHT_COLUMNS, filterFlights, stats, type Flight, type FlightFilter } from "@/lib/flights";
+import { active, airports, counts, delayed, departsOn, FLIGHT_COLUMNS, filterFlights, stats, type Flight, type FlightFilter } from "@/lib/flights";
 import { daysBetween, getI18n, today } from "@/lib/i18n";
 import { createClient } from "@/lib/supabase/server";
 
@@ -39,11 +40,11 @@ export default async function Home({ searchParams }: Readonly<PageProps<"/">>) {
   const now = today();
   // The band shows the real next flight; map, figures and list follow the filters.
   // The band only shows up in the week before departure, counted in calendar days like its label.
-  const nextFlight = data.findLast((f) => f.date >= now && active(f));
-  const next = nextFlight && daysBetween(now, nextFlight.date) <= 7 ? nextFlight : undefined;
+  const nextFlight = data.findLast((f) => departsOn(f) >= now && active(f));
+  const next = nextFlight && daysBetween(now, departsOn(nextFlight)) <= 7 ? nextFlight : undefined;
   const flights = filterFlights(data, filter, now);
-  const upcoming = flights.filter((f) => f.date >= now).reverse();
-  const past = flights.filter((f) => f.date < now);
+  const upcoming = flights.filter((f) => departsOn(f) >= now).reverse();
+  const past = flights.filter((f) => departsOn(f) < now);
   // Booked flights stay in the list but join figures and map only once checked in or flown.
   const counted = flights.filter((f) => counts(f, now));
   const yearOptions = [...new Set(data.map((f) => f.date.slice(0, 4)))];
@@ -59,13 +60,27 @@ export default async function Home({ searchParams }: Readonly<PageProps<"/">>) {
   ];
   const years = Map.groupBy(past, (f) => f.date.slice(0, 4));
 
+  // Scheduled time struck through, then the new one; the words are for screen readers, which skip the strike.
+  const newTime = (f: Flight) => (
+    <>
+      {f.time && (
+        <>
+          <span className="sr-only">{t.scheduledTime} </span>
+          <s className="font-normal text-muted">{hm(f.time)}</s>{" "}
+        </>
+      )}
+      <span className="sr-only">{t.newTime} </span>
+      {hm(f.estimatedTime)}
+    </>
+  );
+
+  const badgeTone = (f: Flight) => {
+    if (delayed(f)) return "border border-line bg-white text-ink";
+    return active(f) ? "bg-leaf-soft text-leaf-deep" : "bg-alert-soft text-alert";
+  };
   const badge = (f: Flight) => (
-    <span
-      className={`mt-1 inline-block rounded-full px-2 py-0.5 text-xs font-medium ${
-        active(f) ? "bg-leaf-soft text-leaf-deep" : "bg-alert-soft text-alert"
-      }`}
-    >
-      {t[f.status ?? "booked"]}
+    <span className={`mt-1 inline-block rounded-full px-2 py-0.5 text-xs font-medium ${badgeTone(f)}`}>
+      {delayed(f) ? t.delayed : t[f.status ?? "booked"]}
     </span>
   );
 
@@ -89,7 +104,10 @@ export default async function Home({ searchParams }: Readonly<PageProps<"/">>) {
             <Route from={city(f.from)} to={city(f.to)} sep={t.routeTo} />
           </span>
         </span>
-        <span className="text-right text-sm sm:text-left">{f.airline}</span>
+        <span className="text-right text-sm sm:text-left">
+          {f.airline}
+          {upcomingRow && delayed(f) && <span className="block font-semibold">{newTime(f)}</span>}
+        </span>
         <span className="hidden text-sm text-muted sm:block">{f.flight}</span>
         <span className="hidden text-sm tracking-wide text-muted sm:block">{upcomingRow ? f.pnr : ""}</span>
       </Link>
@@ -130,11 +148,11 @@ export default async function Home({ searchParams }: Readonly<PageProps<"/">>) {
   );
 
   // Ticket cells: whatever is known about the next departure.
-  const ticket = next && [
-    [t.date, date(next.date, { weekday: "short", day: "numeric", month: "short" })],
-    [t.departureTime, hm(next.time)],
+  const ticket = next && ([
+    [t.date, date(departsOn(next), { weekday: "short", day: "numeric", month: "short" })],
+    [t.departureTime, delayed(next) ? newTime(next) : hm(next.time)],
     [t.gate, next.gate],
-  ].filter((c): c is [string, string] => !!c[1]);
+  ] as [string, ReactNode][]).filter(([, v]) => !!v);
 
   return (
     <main className="mx-auto flex w-full max-w-7xl flex-1 flex-col gap-4 px-4 pb-4 sm:gap-5 sm:px-6">
@@ -161,8 +179,9 @@ export default async function Home({ searchParams }: Readonly<PageProps<"/">>) {
           <span className="ticket-top block rounded-t-[28px] px-5 pt-5 pb-5 sm:px-7 sm:pt-7">
             <span className="flex items-center justify-between gap-4">
               <span className="truncate text-muted">{[next.airline, next.flight].filter(Boolean).join(" · ")}</span>
-              <span className="shrink-0 rounded-full bg-leaf-deep px-3 py-1 text-sm font-medium text-white">
-                {inDays(daysBetween(now, next.date))}
+              <span className="flex shrink-0 gap-2 text-sm font-medium">
+                {delayed(next) && <span className="rounded-full border border-line bg-white px-3 py-1 text-ink">{t.delayed}</span>}
+                <span className="rounded-full bg-leaf-deep px-3 py-1 text-white">{inDays(daysBetween(now, departsOn(next)))}</span>
               </span>
             </span>
             <span className="mt-4 block text-5xl leading-none font-semibold tracking-tight sm:text-6xl lg:text-7xl">

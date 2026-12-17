@@ -2,6 +2,7 @@
 
 import { refresh } from "next/cache";
 import { RedirectType, redirect } from "next/navigation";
+import { consentPath } from "@/lib/consent";
 import { FLIGHT_STATUSES } from "@/lib/flights";
 import type { OutboxKind } from "@/lib/outbox";
 import { createClient, requireUser } from "@/lib/supabase/server";
@@ -18,7 +19,20 @@ export async function signIn(formData: FormData) {
     email: field(formData, "email"),
     password: field(formData, "password"),
   });
-  redirect(error ? "/login?error=1" : "/");
+  const next = consentPath(formData.get("next"));
+  if (error) redirect(`/login?${new URLSearchParams({ error: "1", ...(next && { next }) })}`);
+  redirect(next ?? "/");
+}
+
+// The owner's answer to an OAuth client (the Claude connector): Supabase gives the client's address to go back to,
+// with the code if approved.
+export async function decideAuthorization(formData: FormData) {
+  const supabase = await requireUser();
+  const id = field(formData, "authorization_id");
+  const { oauth } = supabase.auth;
+  const { data } = await (field(formData, "decision") === "approve" ? oauth.approveAuthorization(id) : oauth.denyAuthorization(id));
+  // Without an id the page says the request has expired.
+  redirect(data?.redirect_url ?? "/oauth/consent");
 }
 
 export async function signOut() {

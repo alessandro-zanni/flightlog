@@ -1,10 +1,10 @@
 import { expect, test } from "bun:test";
 import type Anthropic from "@anthropic-ai/sdk";
-import { applyMicrodata, emailBody, extractFlights, htmlToText, isCheckIn, planChanges, type Extraction } from "./inbound";
+import { applyMicrodata, delayedRow, delayNotice, emailBody, extractFlights, htmlToText, isCheckIn, isDelayNotice, planChanges, type Extraction } from "./inbound";
 
 const row = (id: number, date: string, origin: string, destination: string, pnr: string | null, flight: string | null = null) => ({
   id, date, origin, destination, pnr, flight, airline: "Ryanair", created_at: "", status: "booked" as Row["status"],
-  departure_time: null as string | null, departure_terminal: null as string | null, departure_gate: null, departure_checked_at: null,
+  departure_time: null as string | null, departure_terminal: null as string | null, departure_gate: null, departure_checked_at: null, departure_estimated_time: null,
   arrival_time: null as string | null, arrival_terminal: null as string | null, arrival_gate: null,
 });
 type Row = Parameters<typeof planChanges>[0][number];
@@ -247,4 +247,35 @@ test("microdata on a connection day takes the model's leg leaving that airport, 
   const model = [leg("2026-12-06", "MLA", "BLQ", { terminal: "1" }), leg("2026-12-06", "BLQ", "TSF", { terminal: "2" })];
   const ex = applyMicrodata({ pnr: null, complete: true, legs: model }, html);
   expect(ex.legs.map((l) => [l.from, l.to, l.terminal])).toEqual([["MLA", "BLQ", "1"], ["BLQ", "TSF", "2"]]);
+});
+
+// Ryanair's own sentences, made-up booking references. HTML sent as text/plain, like the real ones.
+const notice = (subject: string, body: string) => ({ from: "no-reply@ryanair.com", subject, text: `<!DOCTYPE html><html><body><p>${body}</p></body></html>` });
+const itSubject = "Volo ritardato: FR2098. Numero prenotazione Ryanair: XK7RWD";
+const enSubject = "Your flight FR8184 has been delayed. Booking reference QZ4KTP";
+
+test("delay notice: flight and PNR from the subject, new time from its fixed sentence", () => {
+  const it = notice(itSubject, "il tuo volo FR2098, da Barcellona El Prat a Bologna è in ritardo; il nuovo orario di partenza stimato è <b>23:00</b>. Ci scusiamo");
+  const en = notice(enSubject, "your flight FR8184, from Bologna to Barcelona is delayed and the new estimated departure\n time is 22:30. We apologise");
+  expect(delayNotice(it)).toEqual({ pnr: "XK7RWD", flight: "FR2098", time: "23:00:00" });
+  expect(delayNotice(en)).toEqual({ pnr: "QZ4KTP", flight: "FR8184", time: "22:30:00" });
+  // Forwarded by hand: another sender, same notice.
+  expect(isDelayNotice({ ...it, from: "me@example.com", subject: `Fwd: ${itSubject}` })).toBe(true);
+  expect(isDelayNotice(notice("Your Ryanair itinerary", "FR2098"))).toBe(false);
+});
+
+test("delay notice without a new time, or that cannot be read", () => {
+  expect(delayNotice(notice(enSubject, "your flight FR8184 on the 29-09-2026. The delay has now reached two hours. Call 10:00 to 18:00"))?.time).toBeNull();
+  expect(delayNotice(notice(itSubject, "Poiché sei già a bordo, ti preghiamo di ascoltare gli annunci"))?.time).toBeNull();
+  expect(delayNotice(notice(enSubject, "the new estimated departure time is 29:30"))?.time).toBeNull();
+  expect(delayNotice(notice("Volo ritardato: FR2098", "il nuovo orario di partenza stimato è 23:00"))).toBeNull();
+});
+
+test("a delay lands on the flight of that day, never on one further away", () => {
+  const rows = [{ id: 1, date: "2026-09-22" }, { id: 2, date: "2026-09-29" }, { id: 3, date: "2026-09-30" }];
+  expect(delayedRow(rows, "2026-09-29T15:45:26Z")?.id).toBe(2);
+  // Just past midnight, about the flight of the evening before.
+  expect(delayedRow(rows.slice(0, 2), "2026-09-30T00:10:00Z")?.id).toBe(2);
+  expect(delayedRow(rows, "2026-10-26T19:00:29Z")).toBeUndefined();
+  expect(delayedRow([], "2026-09-29T15:45:26Z")).toBeUndefined();
 });

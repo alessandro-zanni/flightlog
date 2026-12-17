@@ -38,7 +38,7 @@ Account dedicati (`azanni-flightlog` su Vercel, org "Flightlog" su Supabase), to
 - Push su `main`/`develop` → `.github/workflows/deploy.yml` (lint, typecheck, test, deploy). Unico
   secret GitHub: `VERCEL_TOKEN`. Un solo progetto Vercel: env di staging sul target Preview,
   protezione Standard (preview dietro login, produzione pubblica).
-- Migration: `supabase link --project-ref <ref>` + `supabase db push --linked`, prima su staging, poi
+- Migration: `bunx supabase link --project-ref <ref>` + `bunx supabase db push --remote`, prima su staging, poi
   su prod, **prima** del push del codice che le usa. Poi advisor su entrambi.
 - DNS su Cloudflare (CNAME "DNS only" + TXT `_vercel`: il dominio appartiene all'account Vercel
   personale). Prod senza protezione Vercel: l'app ha il suo login.
@@ -68,6 +68,10 @@ Inoltra (a mano o con un filtro Gmail) le conferme di volo a `flights@alessandro
      ma se una tratta della mail viene scartata (tratta o compagnia non valide) non si rimuove niente.
    Un volo spostato (data, tratta o numero, a mano o da mail) perde i gate e rifà la ricerca del gate.
    Una mail senza tratte non tocca niente. Costo: circa 0,001 $ a mail.
+   Gli avvisi di ritardo (Ryanair, oggetto "Volo ritardato" o "has been delayed") non passano dal modello:
+   `delayNotice` legge PNR e volo dall'oggetto e il nuovo orario dal corpo, e lo salva in
+   `departure_estimated_time` sul volo di quel giorno. `departure_time` resta l'orario previsto. Senza nuovo
+   orario, o per un volo che non c'è, la mail è accettata e ignorata; se l'oggetto non si legge, bounce.
 4. Nessun volo trovato o errore → il Worker rifiuta la mail: arriva un bounce al mittente, nessuna
    mail si perde in silenzio.
 
@@ -76,6 +80,26 @@ Inoltra (a mano o con un filtro Gmail) le conferme di volo a `flights@alessandro
   (`flightlog-inbound-secret`), lo stesso che c'è su Vercel prod.
 - Su Vercel prod, oltre alle variabili Supabase: `INBOUND_SECRET`, `SUPABASE_SECRET_KEY`,
   `ANTHROPIC_API_KEY`. Staging non riceve mail.
+
+## Connettore Claude
+
+Server MCP remoto su `/api/mcp`, in sola lettura, con un solo tool: `prossimi_voli` (lo usa il widget iPhone).
+Login con l'OAuth server di Supabase, consenso su `/oauth/consent`. I tool usano il token dell'utente; le policy
+`flights_oauth_no_*` impediscono di scrivere ai token con claim `client_id`.
+
+- Supabase, per ogni ambiente: Authentication → OAuth Server acceso, "Allow Dynamic OAuth Apps" acceso, path
+  `/oauth/consent`, Site URL uguale al dominio dell'app. In locale è già in `supabase/config.toml`; il consenso
+  torna su `site_url` (porta 3000).
+- Claude: Impostazioni → Connettori → connettore personalizzato, `https://flightlog.alessandrozanni.dev/api/mcp`.
+  Dopo aver aggiunto o cambiato un tool: "Aggiorna elenco strumenti".
+- Lo staging è dietro il login Vercel, Claude non lo raggiunge: il giro con Claude si prova solo in produzione.
+- I gate sono quelli salvati: il tool non chiama AeroDataBox, li aggiorna solo l'apertura dell'app.
+
+## Dipendenze bloccate
+
+- `maplibre-gl` resta su `~6.18`: la 6.19 ha tolto il `transform` interno che `@deck.gl/mapbox` 9.4
+  legge ancora (lo shim in `components/globe-scene.tsx` non basta più). Si sblocca quando deck.gl
+  supporta il nuovo modello della camera di MapLibre.
 
 ## Static analysis
 
